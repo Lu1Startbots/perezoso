@@ -1,0 +1,28 @@
+name: Empaquetar skill
+
+# Cada vez que se publica un release, arma perezoso-skill.zip
+# (la skill para subir a claude.ai) y lo adjunta al release.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Crear perezoso-skill.zip
+        run: |
+          cd skills
+          zip -r ../perezoso-skill.zip leer-requerimientos -x '*/__pycache__/*' '*.pyc'
+          cd ..
+          unzip -l perezoso-skill.zip
+
+      - name: Adjuntar al release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" perezoso-skill.zip --clobber

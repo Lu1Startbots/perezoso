@@ -1,0 +1,12 @@
+# Cambios
+
+## 1.0.0 — 2026-12-12
+Primera versión para la comunidad.
+- Skill `leer-requerimientos` que se activa sola al hablar de documentos o de "pereza de leer".
+- Buscador sin rutas: portapapeles, carpeta actual, recientes, Descargas, Escritorio, Documentos, OneDrive e iCloud; por nombre aproximado, por contenido y eligiendo la versión más nueva.
+- Extractor de texto con solo Python estándar: Word, Excel, PowerPoint, LibreOffice, HTML, RTF, texto y PDF.
+- Modos: informe, resumen, proyecto, preguntas, historias, riesgos, estimar, comparar, backlog, escuchar, explicar, checklist.
+- 15 comandos `/perezoso:…`, agente `auditor-requerimientos`, detector de ambigüedades y comparador de versiones.
+- Lectura en voz alta con voz a elegir (`/perezoso:voz`): sistema, Edge neural, Piper local, servidor con API estilo OpenAI (VoiceStudio, Kokoro-FastAPI, LocalAI…) o cualquier comando; preferencia guardada y caída automática a la voz del sistema.
+- Documento demo ficticio en dos versiones.
+- Página del proyecto en español e inglés, README en inglés, guía para contribuir, plantillas de issues y PR, y acción que adjunta `perezoso-skill.zip` a cada release.

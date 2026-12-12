@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perezoso para Claude</title>
+<meta name="claude:search" content="Página de presentación de Perezoso, un plugin gratuito y de código abierto para Claude que encuentra, lee y explica documentos de requerimientos y proyectos enteros, y también los lee en voz alta. Muestra cómo indicarle el documento sin escribir rutas, un ejemplo de resultado, sus 15 comandos agrupados, las voces, la instalación y la privacidad, con un botón para verla en inglés. Estilo póster ilustrado: un perezoso con audífonos colgado de una rama sobre fondo amarillo.">
+<meta name="description" content="Perezoso: plugin gratis para Claude que encuentra tus documentos de requerimientos, los lee completos y te los explica en un minuto. También te los lee en voz alta.">
+<meta property="og:title" content="Perezoso para Claude · ¿Te da pereza leer?">
+<meta property="og:description" content="Plugin gratis y de código abierto: Claude encuentra tu documento, lo lee completo y te lo explica en un minuto. Con tu misma suscripción.">
+<meta property="og:type" content="website">
+<script>{let l=null;try{l=localStorage.getItem('perezoso-lang')}catch(_){}const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='es')l=q;if(l!=='en')l='es';document.documentElement.dataset.lang=l;document.documentElement.lang=l}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1f1d);--ink:light-dark(#22170f,#f4ede0);--soft:light-dark(#5e4f43,#b4c4bf);--band:light-dark(#0a5c56,#0d3b37);--lt:#f4ede0;--sun:light-dark(#ffd45a,#e8cf6e);--acc:light-dark(#0a7c73,#ffcd3c);--on:light-dark(#fff,#1d1406);--card:light-dark(#fff4cf,#17312e);--line:light-dark(rgba(34,23,15,.16),rgba(255,255,255,.16));--code:light-dark(#22170f,#071413);--hot:#ef5b3c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html[data-lang=en] .es{display:none!important}
+html:not([data-lang=en]) .en{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0 0 .45em}
+h1{font-size:clamp(40px,5.4vw,52px);line-height:1.05}
+h2{font-size:clamp(30px,3.6vw,42px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0 0 1em}
+a{color:inherit}
+svg{max-width:100%}
+code,pre{font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+code{font-size:.92em;overflow-wrap:anywhere}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.band{padding-block:clamp(44px,5.5vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+.head{max-width:760px;margin-bottom:32px}
+.head p{color:var(--soft);font-size:18px;margin:0}
+.note{font-size:14px;color:var(--soft);margin:16px 0 0}
+
+.top{background:var(--band);color:var(--lt);display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font:600 24px/1 Fredoka,system-ui,sans-serif;text-decoration:none;min-height:44px}
+.brand svg{width:40px;height:40px;flex:none}
+.lang{margin-left:auto;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--lt);background:transparent;color:var(--lt);font:800 15px "Nunito Sans",system-ui,sans-serif;cursor:pointer}
+.lang:hover{background:var(--lt);color:var(--band)}
+.scroll{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex-basis:100%;order:3}
+.scroll a{flex:none;padding:0 14px;border-radius:999px;font-weight:700;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.scroll a:hover{background:rgba(255,255,255,.12)}
+@media(min-width:1060px){.scroll{order:0;flex:1 1 auto;flex-basis:auto;justify-content:center}.lang{margin-left:0}}
+
+.hero{background:var(--band);color:var(--lt);padding-top:clamp(16px,3vw,36px)}
+.hero .btn{background:#ffcd3c;color:#22170f}
+.hero .btn.alt{background:transparent;color:var(--lt);box-shadow:inset 0 0 0 2px var(--lt)}
+.hgrid{display:grid;gap:8px 48px;align-items:center}
+@media(min-width:900px){.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.lead{font-size:clamp(18px,1.7vw,20px);max-width:32em}
+.art{width:100%;height:auto;display:block;max-height:520px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--acc);color:var(--on);font-weight:800;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.formats{font-size:15px;color:#d9e6e3;margin:18px 0 0}
+
+.code{background:var(--code);color:#f7efe0;border-radius:14px;overflow:hidden;margin:12px 0 0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px 4px 16px;font-size:14px;color:#cdbfa9;border-bottom:1px solid rgba(255,255,255,.12)}
+.code pre{margin:0;padding:14px 16px;font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.cp{flex:none;min-height:40px;min-width:88px;padding:0 14px;border:0;border-radius:10px;background:#ffcd3c;color:#22170f;font:800 14px "Nunito Sans",system-ui,sans-serif;cursor:pointer}
+
+.g3{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:980px){.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.w{background:var(--card);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.w h3{margin-bottom:8px}
+.w > p{margin:0 0 16px;color:var(--soft)}
+.say{margin-top:auto;align-self:flex-start;background:var(--bg);border:1.5px solid var(--line);border-radius:16px 16px 16px 4px;padding:8px 14px;font-weight:700}
+
+.deep{background:var(--band);color:var(--lt)}
+.deep .head p,.deep .note{color:#c9dcd8}
+.two{display:grid;gap:32px;align-items:start}
+@media(min-width:920px){.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.chat{background:#fffdf6;color:#22170f;border-radius:20px;padding:24px}
+.me{background:#22170f;color:#ffcd3c;border-radius:12px;padding:8px 14px;font:700 15px ui-monospace,Consolas,monospace;display:inline-block;margin-bottom:14px}
+.chat h3{font-size:18px;margin:18px 0 6px}
+.chat p{margin:0}
+.chat ul{margin:0;padding-left:20px}
+.chat li{margin-bottom:6px}
+.chat q{font-style:italic}
+.src{color:#7a6a5c;font-size:14px;white-space:nowrap}
+.light{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:800}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--hot);flex:none}
+.next{margin-top:12px!important;font-size:14px;color:#5e4f43}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:28px}
+.big b{display:block;font:600 clamp(52px,6vw,72px)/1 Fredoka,system-ui,sans-serif;color:#ffcd3c}
+.big span{font-size:15px;color:#c9dcd8;display:block;margin-top:8px}
+.list{margin:0;padding-left:20px}
+.list li{margin-bottom:8px}
+.diff{margin-top:40px;background:rgba(255,255,255,.07);border-radius:20px;padding:24px}
+.diff .note{margin:0 0 10px}
+.dr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 20px;padding:11px 0;border-top:1px solid rgba(255,255,255,.14)}
+.dr s{color:#ffb4a3}
+.dr ins{text-decoration:none;color:#ffe27a;font-weight:800}
+@media(max-width:600px){.dr{grid-template-columns:minmax(0,1fr)}}
+
+.flow{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:600px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:980px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.st{border-top:5px solid var(--ink);padding-top:14px}
+.st p{color:var(--soft);margin:0}
+.traps{margin-top:36px;background:var(--card);border-radius:18px;padding:22px}
+.traps h3{margin-bottom:14px}
+.tl{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:600px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:980px){.tl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tl span{background:var(--bg);border-radius:12px;padding:10px 14px;font-size:15px}
+.tl b{color:var(--hot);display:block}
+
+.cg{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1080px){.cg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.grp{border-top:5px solid var(--acc);padding-top:12px}
+.grp h3{font-size:19px;margin-bottom:6px}
+.c{padding:10px 0;border-bottom:1px solid var(--line)}
+.c code{display:block;font-weight:800;color:var(--acc);margin-bottom:2px}
+.c span{display:block;font-size:15px;color:var(--soft)}
+
+.yel{background:var(--band);color:var(--lt)}
+.yel .head p,.yel .note{color:#d9e6e3}
+.vh,.v{display:grid;gap:6px 24px;align-items:baseline}
+@media(min-width:780px){.vh,.v{grid-template-columns:minmax(0,9em) minmax(0,1.7fr) minmax(0,10em) minmax(0,1.3fr)}}
+.vh{font-size:14px;font-weight:800;padding-bottom:8px}
+@media(max-width:779px){.vh{display:none}}
+.v{padding:16px 0;border-top:1px solid rgba(244,237,224,.35)}
+.v h3{margin:0;font-size:22px}
+.v p{margin:0}
+.tag{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:800;font-size:14px;background:var(--lt);color:#0a3f3a;white-space:nowrap}
+.tag.on{background:var(--hot);color:#fff}
+
+.inst{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.inst{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:1/-1}}
+.inst .w p,.inst .w li{color:var(--ink)}
+.pair{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.inst ol{margin:0;padding-left:20px}
+.inst li{margin-bottom:8px}
+.req{margin-top:32px;display:grid;gap:16px 28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.req{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.req div{border-left:4px solid var(--acc);padding-left:14px}
+
+.priv{display:grid;gap:22px 40px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.priv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.priv h3{color:#ffcd3c;font-size:19px;margin-bottom:6px}
+.priv p{color:#d9e6e3;margin:0}
+.faq{margin-top:52px;display:grid;gap:0 40px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.faq{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
+.faq h2{font-size:clamp(26px,3vw,34px)}
+details{border-top:1px solid rgba(255,255,255,.18)}
+details:last-child{border-bottom:1px solid rgba(255,255,255,.18)}
+summary{cursor:pointer;font-weight:800;min-height:48px;display:flex;align-items:center}
+details p{color:#d9e6e3;margin:0 0 14px}
+
+footer{background:var(--code);color:#e9e1d2;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+@media(prefers-reduced-motion:no-preference){.wave{animation:pulse 2.4s ease-in-out infinite}.wave:nth-child(2){animation-delay:.3s}.wave:nth-child(3){animation-delay:.6s}@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#inicio" aria-label="Perezoso">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#a57a52"/><ellipse cx="20" cy="22" rx="14" ry="11.5" fill="#f2dfbd"/><ellipse cx="13" cy="20" rx="6" ry="3" transform="rotate(-18 13 20)" fill="#4a3322"/><ellipse cx="27" cy="20" rx="6" ry="3" transform="rotate(18 27 20)" fill="#4a3322"/><ellipse cx="20" cy="25" rx="3" ry="2.2" fill="#3a2a1c"/><path d="M16 29q4 3 8 0" stroke="#3a2a1c" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+    Perezoso
+  </a>
+  <nav class="scroll" aria-label="Secciones">
+    <a href="#indicar"><span class="es">Cómo usarlo</span><span class="en">How to use it</span></a>
+    <a href="#ejemplo"><span class="es">Ejemplo</span><span class="en">Example</span></a>
+    <a href="#comandos"><span class="es">Comandos</span><span class="en">Commands</span></a>
+    <a href="#voces"><span class="es">Voces</span><span class="en">Voices</span></a>
+    <a href="#instalar"><span class="es">Instalar</span><span class="en">Install</span></a>
+    <a href="#privacidad"><span class="es">Privacidad</span><span class="en">Privacy</span></a>
+  </nav>
+  <button class="lang" id="lang" type="button" aria-label="View in English">English</button>
+</header>
+
+<section class="band hero" id="inicio">
+  <div class="in hgrid">
+    <div>
+      <h1><span class="es">¿Te da pereza leer?</span><span class="en">Too lazy to read?</span></h1>
+      <p class="lead es">Conecta <strong>Perezoso</strong> a Claude: encuentra tu documento de requerimientos —o tu proyecto entero—, lo lee completo y te explica en un minuto qué piden, qué falta y qué preguntar. Si quieres, te lo lee en voz alta.</p>
+      <p class="lead en">Plug <strong>Perezoso</strong> into Claude: it finds your requirements document —or your whole project—, reads every page and tells you in one minute what they want, what's missing and what to ask. It can even read it to you out loud. (Perezoso is Spanish for "sloth".)</p>
+      <p class="lead es">Gratis, de código abierto y con <strong>tu misma suscripción de Claude</strong>: sin claves ni cuentas nuevas.</p>
+      <p class="lead en">Free, open source and it runs on <strong>the Claude subscription you already have</strong>: no API keys, no new accounts.</p>
+      <div class="code">
+        <div class="bar"><span><span class="es">Pégalo en Claude Code</span><span class="en">Paste into Claude Code</span></span><button class="cp" type="button"><span class="es">Copiar</span><span class="en">Copy</span></button></div>
+        <pre>/plugin marketplace add Lu1Startbots/perezoso
+/plugin install perezoso@perezoso</pre>
+      </div>
+      <div class="btns">
+        <a class="btn" href="#instalar"><span class="es">Cómo instalarlo</span><span class="en">How to install</span></a>
+        <a class="btn alt" href="https://github.com/Lu1Startbots/perezoso"><span class="es">Código en GitHub</span><span class="en">Code on GitHub</span></a>
+      </div>
+      <p class="formats es">Lee PDF, Word, Excel, PowerPoint, LibreOffice, Markdown, HTML, RTF, TXT y CSV.</p>
+      <p class="formats en">Reads PDF, Word, Excel, PowerPoint, LibreOffice, Markdown, HTML, RTF, TXT and CSV.</p>
+    </div>
+
+    <svg class="art" id="art" viewBox="0 0 520 470" role="img" aria-label="Un perezoso con audífonos colgado de una rama escucha cómo le leen un documento" data-es="Un perezoso con audífonos colgado de una rama escucha cómo le leen un documento" data-en="A sloth wearing headphones hangs from a branch, listening to a document being read aloud">
+      <defs>
+        <path id="lf" d="M0 0C10-15 36-15 48 0C36 15 10 15 0 0Z"/>
+        <clipPath id="cb"><ellipse cx="222" cy="280" rx="76" ry="98"/></clipPath>
+        <clipPath id="ch"><circle cx="221" cy="168" r="56"/></clipPath>
+      </defs>
+      <circle cx="392" cy="168" r="120" fill="var(--sun)"/>
+      <g transform="translate(408 94) rotate(-10)">
+        <rect width="84" height="100" rx="8" fill="#fffdf6" stroke="#22170f" stroke-width="3"/>
+        <rect x="12" y="14" width="42" height="8" rx="4" fill="#ef5b3c"/>
+        <rect x="12" y="32" width="60" height="5" rx="2.5" fill="#d9cfbf"/><rect x="12" y="43" width="52" height="5" rx="2.5" fill="#d9cfbf"/><rect x="12" y="54" width="60" height="5" rx="2.5" fill="#d9cfbf"/>
+        <rect x="12" y="70" width="40" height="18" rx="9" fill="#22170f"/><text x="32" y="83" font-size="11" font-weight="700" text-anchor="middle" fill="#fff" font-family="Nunito Sans,system-ui,sans-serif">PDF</text>
+      </g>
+      <path d="M-30 86C110 62 250 106 380 76S520 58 560 62" stroke="#6b4423" stroke-width="26" fill="none" stroke-linecap="round"/>
+      <path d="M-30 79C110 55 250 99 380 69S520 51 560 55" stroke="#9a6a3c" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M430 66C446 44 466 32 500 24" stroke="#6b4423" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <g fill="#3fae6c">
+        <use href="#lf" transform="translate(40 80) rotate(-140)"/><use href="#lf" transform="translate(88 78) rotate(-60)"/>
+        <use href="#lf" transform="translate(330 84) rotate(120)"/><use href="#lf" transform="translate(470 34) rotate(-40)"/>
+      </g>
+      <g fill="#7fd39a">
+        <use href="#lf" transform="translate(60 84) rotate(110)"/><use href="#lf" transform="translate(350 78) rotate(-70)"/>
+        <use href="#lf" transform="translate(486 28) rotate(30)"/><use href="#lf" transform="translate(120 82) rotate(150)"/>
+      </g>
+      <path d="M190 184C178 146 172 114 176 90" stroke="#8a6240" stroke-width="30" fill="none" stroke-linecap="round"/>
+      <path d="M254 184C264 146 270 114 266 92" stroke="#7a5535" stroke-width="30" fill="none" stroke-linecap="round"/>
+      <g stroke="#3a2a1c" stroke-width="5" fill="none" stroke-linecap="round">
+        <path d="M164 84q8-18 24-8"/><path d="M170 92q8-20 26-10"/>
+        <path d="M254 86q10-18 26-6"/><path d="M258 96q10-20 26-8"/>
+      </g>
+      <path d="M192 352C184 374 178 396 172 418" stroke="#8a6240" stroke-width="28" fill="none" stroke-linecap="round"/>
+      <path d="M254 352C262 374 270 396 278 414" stroke="#7a5535" stroke-width="28" fill="none" stroke-linecap="round"/>
+      <g stroke="#3a2a1c" stroke-width="4.5" fill="none" stroke-linecap="round">
+        <path d="M160 424q4 14 14 14"/><path d="M170 428q4 14 14 12"/><path d="M276 420q-2 14-12 16"/><path d="M286 422q-2 14-12 16"/>
+      </g>
+      <ellipse cx="222" cy="280" rx="76" ry="98" fill="#8a6240"/>
+      <ellipse cx="262" cy="292" rx="60" ry="100" fill="#6e4b2d" clip-path="url(#cb)"/>
+      <ellipse cx="206" cy="268" rx="58" ry="86" fill="#a57a52"/>
+      <ellipse cx="216" cy="290" rx="40" ry="62" fill="#c9a57c"/>
+      <g stroke="#8a6240" stroke-width="3" stroke-linecap="round"><path d="M190 230l6 8"/><path d="M178 260l7 6"/><path d="M182 300l6 6"/><path d="M246 236l-5 8"/></g>
+      <circle cx="221" cy="168" r="56" fill="#a57a52"/>
+      <circle cx="256" cy="176" r="52" fill="#8a6240" clip-path="url(#ch)"/>
+      <ellipse cx="216" cy="178" rx="42" ry="34" fill="#f2dfbd"/>
+      <ellipse cx="196" cy="171" rx="16" ry="8" transform="rotate(-18 196 171)" fill="#4a3322"/>
+      <ellipse cx="238" cy="171" rx="16" ry="8" transform="rotate(18 238 171)" fill="#4a3322"/>
+      <g stroke="#f2dfbd" stroke-width="3" fill="none" stroke-linecap="round"><path d="M189 171q7 5 14 0"/><path d="M231 171q7 5 14 0"/></g>
+      <ellipse cx="217" cy="186" rx="8" ry="5.5" fill="#3a2a1c"/>
+      <path d="M205 197q12 10 24 0" stroke="#3a2a1c" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M163 178C158 98 284 98 279 178" stroke="#ef5b3c" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <rect x="148" y="158" width="26" height="46" rx="12" fill="#ef5b3c"/><rect x="166" y="164" width="9" height="34" rx="4.5" fill="#b93d24"/>
+      <rect x="268" y="158" width="26" height="46" rx="12" fill="#c94a30"/><rect x="267" y="164" width="9" height="34" rx="4.5" fill="#962f1b"/>
+      <g stroke="#fff4cf" stroke-width="4" fill="none" stroke-linecap="round">
+        <path class="wave" d="M304 168q12 13 0 26"/><path class="wave" d="M318 158q22 23 0 46"/><path class="wave" d="M334 148q32 33 0 66"/>
+      </g>
+      <g transform="translate(356 216) rotate(8)">
+        <path d="M18 10H118L148 40V182a10 10 0 0 1-10 10H18" fill="#000" opacity=".14"/>
+        <path d="M10 0H110L140 30V170a10 10 0 0 1-10 10H10A10 10 0 0 1 0 170V10A10 10 0 0 1 10 0Z" fill="#fffdf6" stroke="#22170f" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M110 0V30H140" fill="#efe6d2" stroke="#22170f" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="16" y="20" width="74" height="10" rx="5" fill="#0a7c73"/>
+        <rect x="16" y="44" width="104" height="6" rx="3" fill="#d9cfbf"/>
+        <rect x="12" y="55" width="116" height="16" rx="4" fill="#ffcd3c"/>
+        <rect x="16" y="60" width="96" height="6" rx="3" fill="#b9a98f"/>
+        <rect x="16" y="80" width="108" height="6" rx="3" fill="#d9cfbf"/>
+        <rect x="16" y="96" width="44" height="6" rx="3" fill="#d9cfbf"/>
+        <ellipse cx="92" cy="99" rx="26" ry="12" fill="none" stroke="#ef5b3c" stroke-width="3"/>
+        <text x="92" y="104" font-size="14" font-weight="800" text-anchor="middle" fill="#22170f" font-family="Nunito Sans,system-ui,sans-serif">etc.</text>
+        <rect x="16" y="120" width="98" height="6" rx="3" fill="#d9cfbf"/>
+        <rect x="16" y="146" width="64" height="22" rx="11" fill="#22170f"/>
+        <text x="48" y="161" font-size="12" font-weight="700" text-anchor="middle" fill="#fff" font-family="Nunito Sans,system-ui,sans-serif">v2.docx</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="band" id="indicar">
+  <div class="in">
+    <div class="head">
+      <h2><span class="es">Señálale el documento como se lo dirías a un amigo</span><span class="en">Point at the document like you would to a friend</span></h2>
+      <p class="es">No escribes rutas. Perezoso busca en lo que copiaste, en la carpeta donde estás, en lo que abriste hace poco, en Descargas, Escritorio, Documentos, OneDrive e iCloud. Todo pasa en tu computadora.</p>
+      <p class="en">No file paths. Perezoso looks in what you copied, the folder you're in, what you opened recently, Downloads, Desktop, Documents, OneDrive and iCloud. It all happens on your computer.</p>
+    </div>
+    <div class="g3">
+      <div class="w">
+        <h3><span class="es">Cópialo y listo</span><span class="en">Just copy it</span></h3>
+        <p class="es">Selecciona el archivo en el Explorador o Finder y presiona Ctrl+C (Cmd+C en Mac). Es la forma más rápida.</p>
+        <p class="en">Select the file in Explorer or Finder and press Ctrl+C (Cmd+C on a Mac). It's the fastest way.</p>
+        <span class="say"><code>/perezoso:copiado</code></span>
+      </div>
+      <div class="w">
+        <h3><span class="es">Di parte del nombre</span><span class="en">Say part of the name</span></h3>
+        <p class="es">Sin importar tildes, mayúsculas ni guiones. Si hay v1, v2 y final, agarra la más nueva y te avisa.</p>
+        <p class="en">Accents, capitals and dashes don't matter. If there's a v1, v2 and final, it picks the newest and tells you.</p>
+        <span class="say"><code>/perezoso:leer soda</code></span>
+      </div>
+      <div class="w">
+        <h3><span class="es">Di de qué trata</span><span class="en">Say what it's about</span></h3>
+        <p class="es">Si ningún nombre coincide, busca dentro de tus documentos.</p>
+        <p class="en">If no name matches, it searches inside your documents.</p>
+        <span class="say es">léeme el que habla de motorizados</span>
+        <span class="say en">read me the one about delivery riders</span>
+      </div>
+      <div class="w">
+        <h3><span class="es">Lo último que abriste</span><span class="en">What you opened last</span></h3>
+        <p class="es">Sin decir nada, te propone lo que abriste o bajaste hace poco.</p>
+        <p class="en">With no hint at all, it suggests what you opened or downloaded recently.</p>
+        <span class="say"><code>/perezoso:leer</code></span>
+      </div>
+      <div class="w">
+        <h3><span class="es">Arrástralo o usa @</span><span class="en">Drag it in or use @</span></h3>
+        <p class="es">Suelta el archivo en el chat o escribe @ y elígelo de la lista.</p>
+        <p class="en">Drop the file into the chat, or type @ and pick it from the list.</p>
+        <span class="say"><code>@Requerimientos v2.docx</code></span>
+      </div>
+      <div class="w">
+        <h3><span class="es">Tu proyecto entero</span><span class="en">Your whole project</span></h3>
+        <p class="es">Abre Claude en la carpeta del proyecto y te explica qué es, cómo está armado y qué le falta.</p>
+        <p class="en">Open Claude in the project folder and it explains what it is, how it's built and what's missing.</p>
+        <span class="say"><code>/perezoso:proyecto</code></span>
+      </div>
+    </div>
+    <p class="note es">Si duda entre dos documentos, te muestra las opciones en vez de adivinar.</p>
+    <p class="note en">If it's unsure between two documents, it shows you the options instead of guessing.</p>
+  </div>
+</section>
+
+<section class="band deep" id="ejemplo">
+  <div class="in">
+    <div class="head">
+      <h2><span class="es">En un minuto sabes qué piden y dónde está la trampa</span><span class="en">In one minute you know what they want and where the catch is</span></h2>
+      <p class="es">Cita la página o sección de todo lo que dice, escribe «No lo dice» cuando algo falta y separa los hechos de sus deducciones.</p>
+      <p class="en">It cites the page or section for everything it says, writes "Not stated" when something is missing, and keeps facts apart from its own inferences.</p>
+    </div>
+    <div class="two">
+      <div>
+        <div class="chat es">
+          <span class="me">/perezoso:resumen soda</span>
+          <p>Encontré <strong>Requerimientos App Soda Doña Rosa v2.docx</strong>, la versión más nueva de 2. Lo leí completo.</p>
+          <h3>En 1 minuto</h3>
+          <p>Doña Rosa quiere una app para que sus clientes pidan comida para llevar y a domicilio: menú del día, pagos, avisos cuando el pedido está listo, el repartidor en un mapa y un panel para cambiar precios. Precio fijo de ₡2.500.000 y publicación en tiendas el 10 de enero de 2027.</p>
+          <h3>Ojo con</h3>
+          <ul>
+            <li><q>Soporte ilimitado durante 1 año sin costo adicional</q>: sin tope de horas. <span class="src">Plazos</span></li>
+            <li><q>tarjeta, SINPE Móvil, efectivo, etc.</q>: el «etc.» deja el alcance abierto. <span class="src">RF-04</span></li>
+            <li><q>Debe funcionar sin internet en la cocina</q> y además 24/7. <span class="src">No funcionales</span></li>
+            <li><q>La aceptación final será a satisfacción de Doña Rosa</q>: sin criterios medibles. <span class="src">Plazos</span></li>
+          </ul>
+          <div class="light"><span class="dot"></span>Semáforo rojo: muy verde para cotizar a precio fijo.</div>
+          <p class="next">Siguiente: /perezoso:preguntas · /perezoso:riesgos · /perezoso:escuchar</p>
+        </div>
+        <div class="chat en">
+          <span class="me">/perezoso:resumen soda</span>
+          <p>I found <strong>Requerimientos App Soda Doña Rosa v2.docx</strong>, the newer of 2 versions. I read all of it.</p>
+          <h3>In 1 minute</h3>
+          <p>Doña Rosa wants an app so her customers can order food for pickup and delivery: daily menu, payments, alerts when the order is ready, the rider on a map and a panel to change prices. Fixed price of ₡2,500,000 and app-store launch on January 10, 2027.</p>
+          <h3>Watch out for</h3>
+          <ul>
+            <li><q>Unlimited support for 1 year at no extra cost</q>: no cap on hours. <span class="src">Deadlines</span></li>
+            <li><q>card, SINPE Móvil, cash, etc.</q>: the "etc." leaves the scope open. <span class="src">RF-04</span></li>
+            <li><q>Must work without internet in the kitchen</q> and also 24/7. <span class="src">Non-functional</span></li>
+            <li><q>Final acceptance will be to Doña Rosa's satisfaction</q>: no measurable criteria. <span class="src">Deadlines</span></li>
+          </ul>
+          <div class="light"><span class="dot"></span>Red light: too vague to quote at a fixed price.</div>
+          <p class="next">Next: /perezoso:preguntas · /perezoso:riesgos · /perezoso:escuchar</p>
+        </div>
+        <p class="note es">Ejemplo con el documento ficticio que trae el plugin en la carpeta ejemplos/.</p>
+        <p class="note en">Example using the fictional document that ships in the plugin's ejemplos/ folder.</p>
+      </div>
+      <div>
+        <div class="big">
+          <div><b>19</b><span class="es">frases ambiguas que encontró en ese documento de 2 páginas</span><span class="en">ambiguous phrases it found in that 2-page document</span></div>
+          <div><b>8</b><span class="es">tipos de trampa que revisa en cada documento</span><span class="en">kinds of traps it checks in every document</span></div>
+        </div>
+        <h3><span class="es">Y con el informe completo</span><span class="en">And with the full report</span> <code>/perezoso:leer</code></h3>
+        <ul class="list es">
+          <li>Requerimientos numerados, con prioridad y la página de donde salen.</li>
+          <li>Actores, alcance (qué entra, qué no y la zona gris), datos e integraciones.</li>
+          <li>Entregables, fechas y dinero en una sola tabla.</li>
+          <li>Huecos y contradicciones, con las 5 preguntas que harías primero.</li>
+          <li>Riesgos, glosario y una nota de claridad del 1 al 10.</li>
+        </ul>
+        <ul class="list en">
+          <li>Numbered requirements with priority and the page they come from.</li>
+          <li>Actors, scope (what's in, what's out and the gray zone), data and integrations.</li>
+          <li>Deliverables, dates and money in a single table.</li>
+          <li>Gaps and contradictions, plus the 5 questions to ask first.</li>
+          <li>Risks, a glossary and a clarity score from 1 to 10.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="diff">
+      <h3><span class="es">Y si llega la versión 2, te dice qué cambió</span><span class="en">And when version 2 arrives, it tells you what changed</span></h3>
+      <p class="note"><code>/perezoso:comparar soda</code> · <span class="es">resalta lo sensible: dinero, fechas y obligaciones.</span><span class="en">highlights what matters: money, dates and obligations.</span></p>
+      <div class="dr"><strong><span class="es">Presupuesto</span><span class="en">Budget</span></strong><span><span class="es"><s>₡3.000.000</s> → <ins>₡2.500.000</ins></span><span class="en"><s>₡3,000,000</s> → <ins>₡2,500,000</ins></span></span></div>
+      <div class="dr"><strong><span class="es">Soporte</span><span class="en">Support</span></strong><span><span class="es"><s>3 meses</s> → <ins>ilimitado durante 1 año</ins></span><span class="en"><s>3 months</s> → <ins>unlimited for 1 year</ins></span></span></div>
+      <div class="dr"><strong><span class="es">Notificaciones</span><span class="en">Notifications</span></strong><span><span class="es">el sistema <s>podría</s> → <ins>debe</ins> enviarlas</span><span class="en">the system <s>may</s> → <ins>must</ins> send them</span></span></div>
+      <div class="dr"><strong><span class="es">Requerimiento nuevo</span><span class="en">New requirement</span></strong><span><ins class="es">RF-07: ver al repartidor en tiempo real en un mapa</ins><ins class="en">RF-07: see the rider live on a map</ins></span></div>
+      <div class="dr"><strong><span class="es">Pagos</span><span class="en">Payments</span></strong><span><span class="es">se agregaron <ins>tarjeta</ins> y un <ins>«etc.»</ins></span><span class="en"><ins>card</ins> and an <ins>"etc."</ins> were added</span></span></div>
+      <div class="dr"><strong><span class="es">Fechas</span><span class="en">Dates</span></strong><span><span class="es">las entregas se <ins>adelantaron</ins></span><span class="en">deliveries were <ins>moved earlier</ins></span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="como">
+  <div class="in">
+    <div class="head">
+      <h2><span class="es">Qué hace por dentro</span><span class="en">What it does under the hood</span></h2>
+    </div>
+    <div class="flow">
+      <div class="st"><h3><span class="es">Encuentra</span><span class="en">Finds</span></h3><p class="es">Puntúa tus archivos por nombre, tema, fecha y versión, y elige el que pediste.</p><p class="en">Scores your files by name, topic, date and version, and picks the one you meant.</p></div>
+      <div class="st"><h3><span class="es">Extrae</span><span class="en">Extracts</span></h3><p class="es">Saca el texto con tablas, numeración, notas al pie, comentarios, control de cambios y número de página.</p><p class="en">Pulls out the text with tables, numbering, footnotes, comments, tracked changes and page numbers.</p></div>
+      <div class="st"><h3><span class="es">Revisa</span><span class="en">Reviews</span></h3><p class="es">Marca cada frase que te puede costar plata o tiempo, con la sección donde está.</p><p class="en">Flags every phrase that could cost you money or time, with the section it's in.</p></div>
+      <div class="st"><h3><span class="es">Explica</span><span class="en">Explains</span></h3><p class="es">Te lo cuenta en tu idioma, con citas, y te ofrece el siguiente paso.</p><p class="en">Tells you in your language, with citations, and offers the next step.</p></div>
+    </div>
+    <div class="traps">
+      <h3><span class="es">Las 8 trampas que busca</span><span class="en">The 8 traps it looks for</span></h3>
+      <div class="tl">
+        <span><span class="es">Alcance abierto</span><span class="en">Open scope</span><b>etc.</b></span>
+        <span><span class="es">Pendiente</span><span class="en">Pending</span><b>TBD</b></span>
+        <span><span class="es">Subjetivo</span><span class="en">Subjective</span><b><span class="es">rápida, bonitas</span><span class="en">fast, pretty</span></b></span>
+        <span><span class="es">Obligación débil</span><span class="en">Weak obligation</span><b><span class="es">podría</span><span class="en">may</span></b></span>
+        <span><span class="es">Cantidad vaga</span><span class="en">Vague quantity</span><b><span class="es">muchos pedidos</span><span class="en">many orders</span></b></span>
+        <span><span class="es">Lógica ambigua</span><span class="en">Ambiguous logic</span><b><span class="es">y/o</span><span class="en">and/or</span></b></span>
+        <span><span class="es">Sin responsable</span><span class="en">No owner</span><b><span class="es">se notificará</span><span class="en">will be notified</span></b></span>
+        <span><span class="es">Referencia vaga</span><span class="en">Vague reference</span><b><span class="es">ver anexo</span><span class="en">see annex</span></b></span>
+      </div>
+    </div>
+    <p class="note es">Documentos de cientos de páginas también: los lee completos por partes, y para varios a la vez usa un agente aparte para no llenar tu conversación.</p>
+    <p class="note en">Hundreds of pages too: it reads them whole in parts, and for several at once it uses a separate agent so your conversation doesn't fill up.</p>
+  </div>
+</section>
+
+<section class="band" id="comandos" style="padding-top:0">
+  <div class="in">
+    <div class="head">
+      <h2><span class="es">15 comandos, o simplemente pídeselo</span><span class="en">15 commands, or just ask</span></h2>
+      <p class="es">Escribe «me da pereza leer el pliego que bajé ayer, explícamelo» y Perezoso se activa solo. Los comandos son atajos.</p>
+      <p class="en">Type "I'm too lazy to read the tender I downloaded yesterday, explain it" and Perezoso kicks in by itself. The commands are shortcuts, and their names are in Spanish.</p>
+    </div>
+    <div class="cg">
+      <div class="grp">
+        <h3><span class="es">Entender</span><span class="en">Understand</span></h3>
+        <div class="c"><code>/perezoso:leer</code><span class="es">Resumen de 1 minuto más el informe completo con citas y semáforo.</span><span class="en">1-minute summary plus the full report with citations and a traffic light.</span></div>
+        <div class="c"><code>/perezoso:resumen</code><span class="es">Solo lo esencial.</span><span class="en">Just the essentials.</span></div>
+        <div class="c"><code>/perezoso:proyecto</code><span class="es">Tu proyecto o carpeta entera: qué es, cómo está armado y qué falta.</span><span class="en">Your whole project or folder: what it is, how it's built and what's missing.</span></div>
+        <div class="c"><code>/perezoso:explicar</code><span class="es">Explicado fácil: como a un niño, para tu jefe o para el equipo técnico.</span><span class="en">Explained simply: like to a kid, for your boss or for the tech team.</span></div>
+      </div>
+      <div class="grp">
+        <h3><span class="es">Planear</span><span class="en">Plan</span></h3>
+        <div class="c"><code>/perezoso:preguntas</code><span class="es">Preguntas para el cliente, listas para correo o WhatsApp.</span><span class="en">Questions for the client, ready for email or WhatsApp.</span></div>
+        <div class="c"><code>/perezoso:historias</code><span class="es">Historias de usuario con criterios de aceptación en Gherkin.</span><span class="en">User stories with Gherkin acceptance criteria.</span></div>
+        <div class="c"><code>/perezoso:estimar</code><span class="es">Horas y plazo orientativos; el costo, con tu tarifa.</span><span class="en">Ballpark hours and timeline; cost with your own rate.</span></div>
+        <div class="c"><code>/perezoso:backlog</code><span class="es">CSV para Jira, Linear, Azure DevOps o Trello, o script para GitHub Issues.</span><span class="en">CSV for Jira, Linear, Azure DevOps or Trello, or a script for GitHub Issues.</span></div>
+      </div>
+      <div class="grp">
+        <h3><span class="es">Cuidarte</span><span class="en">Protect yourself</span></h3>
+        <div class="c"><code>/perezoso:riesgos</code><span class="es">Red flags y qué negociar antes de firmar.</span><span class="en">Red flags and what to negotiate before signing.</span></div>
+        <div class="c"><code>/perezoso:comparar</code><span class="es">Qué cambió entre versiones, incluidos los cambios silenciosos.</span><span class="en">What changed between versions, including the quiet changes.</span></div>
+        <div class="c"><code>/perezoso:checklist</code><span class="es">Qué entregar en una licitación, o si tu propuesta cumple.</span><span class="en">What to deliver in a tender, or whether your proposal complies.</span></div>
+      </div>
+      <div class="grp">
+        <h3><span class="es">Escuchar y atajos</span><span class="en">Listen and shortcuts</span></h3>
+        <div class="c"><code>/perezoso:escuchar</code><span class="es">Te lo lee en voz alta: un guion de unos 3 minutos en audio.</span><span class="en">Reads it to you: a script of about 3 minutes turned into audio.</span></div>
+        <div class="c"><code>/perezoso:voz</code><span class="es">Elige y prueba la voz que te lee.</span><span class="en">Pick and try the voice that reads to you.</span></div>
+        <div class="c"><code>/perezoso:copiado</code><span class="es">Lee el archivo o el texto que copiaste.</span><span class="en">Reads the file or text you copied.</span></div>
+        <div class="c"><code>/perezoso:ayuda</code><span class="es">El menú.</span><span class="en">The menu.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band yel" id="voces">
+  <div class="in">
+    <div class="head">
+      <h2><span class="es">Elige con qué voz te lo lee</span><span class="en">Pick the voice that reads to you</span></h2>
+      <p class="es">Con <code>/perezoso:voz</code> ves las opciones, oyes una muestra y guarda la que te guste. Si una voz falla, usa la de tu compu para que igual lo escuches.</p>
+      <p class="en">With <code>/perezoso:voz</code> you see the options, hear a sample and save the one you like. If a voice fails, it falls back to your computer's voice so you still hear it.</p>
+    </div>
+    <div class="vh"><span class="es">Motor</span><span class="en">Engine</span><span class="es">Cómo suena</span><span class="en">What it sounds like</span><span class="es">Dónde corre</span><span class="en">Where it runs</span><span class="es">Qué necesitas</span><span class="en">What you need</span></div>
+    <div class="v"><h3><span class="es">Sistema</span><span class="en">System</span></h3><p class="es">La voz que ya trae tu compu. Básica, pero sin instalar nada.</p><p class="en">The voice your computer already has. Basic, but nothing to install.</p><span><span class="tag es">En tu compu</span><span class="tag en">On your computer</span></span><p class="es">Nada</p><p class="en">Nothing</p></div>
+    <div class="v"><h3>Edge</h3><p class="es">Voces neuronales muy naturales: María y Juan de Costa Rica, Dalia de México, Elena de Argentina y más.</p><p class="en">Very natural neural voices in many languages, including María and Juan from Costa Rica and Dalia from Mexico.</p><span><span class="tag on es">En línea</span><span class="tag on en">Online</span></span><p><code>pip install edge-tts</code> · <span class="es">el guion viaja a Microsoft</span><span class="en">the script is sent to Microsoft</span></p></div>
+    <div class="v"><h3>Piper</h3><p class="es">Voces neuronales que corren sin internet una vez bajadas.</p><p class="en">Neural voices that run offline once downloaded.</p><span><span class="tag es">En tu compu</span><span class="tag en">On your computer</span></span><p><code>pip install piper-tts</code> <span class="es">y una voz de unos 60 MB</span><span class="en">plus a voice of about 60 MB</span></p></div>
+    <div class="v"><h3><span class="es">Tu servidor</span><span class="en">Your server</span></h3><p class="es">VoiceStudio, Kokoro-FastAPI, LocalAI o cualquiera con API estilo OpenAI. Hasta tu propia voz clonada.</p><p class="en">VoiceStudio, Kokoro-FastAPI, LocalAI or any server with an OpenAI-style API. Even your own cloned voice.</p><span><span class="tag es">Donde tú digas</span><span class="tag en">Wherever you say</span></span><p class="es">La URL y el nombre de la voz</p><p class="en">The URL and the voice name</p></div>
+    <div class="v"><h3><span class="es">Comando</span><span class="en">Command</span></h3><p class="es">Cualquier repo de voz de GitHub que tenga línea de comandos.</p><p class="en">Any GitHub voice repo with a command line.</p><span><span class="tag es">Donde lo instales</span><span class="tag en">Wherever you install it</span></span><p><span class="es">Una plantilla con</span><span class="en">A template with</span> <code>{entrada} {salida} {voz}</code></p></div>
+    <p class="note es">Las claves de tu servidor nunca se guardan en archivos: van en una variable de entorno.</p>
+    <p class="note en">Your server's keys are never saved to files: they live in an environment variable.</p>
+  </div>
+</section>
+
+<section class="band" id="instalar">
+  <div class="in">
+    <div class="head">
+      <h2><span class="es">Instálalo en 2 minutos</span><span class="en">Install it in 2 minutes</span></h2>
+    </div>
+    <div class="inst">
+      <div class="w wide">
+        <h3>Claude Code</h3>
+        <p class="es">En la terminal o en la pestaña Code de la app de escritorio de Claude.</p>
+        <p class="en">In the terminal or in the Code tab of the Claude desktop app.</p>
+        <div class="pair">
+          <div class="code">
+            <div class="bar"><span><span class="es">Dentro de Claude Code</span><span class="en">Inside Claude Code</span></span><button class="cp" type="button"><span class="es">Copiar</span><span class="en">Copy</span></button></div>
+            <pre>/plugin marketplace add Lu1Startbots/perezoso
+/plugin install perezoso@perezoso</pre>
+          </div>
+          <div class="code">
+            <div class="bar"><span><span class="es">Desde la terminal de tu sistema</span><span class="en">From your system terminal</span></span><button class="cp" type="button"><span class="es">Copiar</span><span class="en">Copy</span></button></div>
+            <pre>claude plugin marketplace add Lu1Startbots/perezoso
+claude plugin install perezoso@perezoso</pre>
+          </div>
+        </div>
+      </div>
+      <div class="w">
+        <h3><span class="es">Cowork y chat de la app</span><span class="en">Cowork and the app chat</span></h3>
+        <ol class="es">
+          <li>Personalizar → Plugins → Agregar.</li>
+          <li>Agregar marketplace y pega el nombre de abajo.</li>
+          <li>Instala <strong>perezoso</strong>.</li>
+        </ol>
+        <ol class="en">
+          <li>Customize → Plugins → Add.</li>
+          <li>Add marketplace and paste the name below.</li>
+          <li>Install <strong>perezoso</strong>.</li>
+        </ol>
+        <div class="code">
+          <div class="bar"><span>Marketplace</span><button class="cp" type="button"><span class="es">Copiar</span><span class="en">Copy</span></button></div>
+          <pre>Lu1Startbots/perezoso</pre>
+        </div>
+      </div>
+      <div class="w">
+        <h3><span class="es">claude.ai en el navegador</span><span class="en">claude.ai in the browser</span></h3>
+        <ol class="es">
+          <li>Descarga <strong>perezoso-skill.zip</strong> de <a href="https://github.com/Lu1Startbots/perezoso/releases/latest">la última versión</a>.</li>
+          <li>Personalizar → Skills → Subir skill y elige el zip.</li>
+          <li>Activa la ejecución de código y creación de archivos.</li>
+          <li>Adjunta tu documento y escribe «léemelo».</li>
+        </ol>
+        <ol class="en">
+          <li>Download <strong>perezoso-skill.zip</strong> from <a href="https://github.com/Lu1Startbots/perezoso/releases/latest">the latest release</a>.</li>
+          <li>Customize → Skills → Upload skill and pick the zip.</li>
+          <li>Turn on code execution and file creation.</li>
+          <li>Attach your document and type "read it to me".</li>
+        </ol>
+        <p class="note es">En el navegador Claude no ve las carpetas de tu compu: ahí adjuntas el archivo y lo pides con palabras.</p>
+        <p class="note en">In the browser Claude can't see your computer's folders: attach the file and ask in words.</p>
+      </div>
+    </div>
+    <div class="req">
+      <div><strong><span class="es">Una suscripción de Claude</span><span class="en">A Claude subscription</span></strong><br><span class="es">Con Claude Code, Cowork o skills en claude.ai.</span><span class="en">With Claude Code, Cowork or skills on claude.ai.</span></div>
+      <div><strong><span class="es">Python 3.8 o más nuevo</span><span class="en">Python 3.8 or newer</span></strong><br><span class="es">Ya viene en Mac y Linux. En Windows:</span><span class="en">Already on Mac and Linux. On Windows:</span> <code>winget install Python.Python.3.12</code></div>
+      <div><strong><span class="es">Opcional</span><span class="en">Optional</span></strong><br><code>pip install pypdf</code> <span class="es">para PDF más precisos; LibreOffice para .doc, .xls y .ppt viejos.</span><span class="en">for sharper PDFs; LibreOffice for old .doc, .xls and .ppt files.</span></div>
+    </div>
+    <p class="note es">Para probarlo sin documentos propios: <code>/perezoso:leer soda</code> usa el ejemplo que trae el plugin.</p>
+    <p class="note en">To try it without your own documents: <code>/perezoso:leer soda</code> uses the sample that ships with the plugin.</p>
+  </div>
+</section>
+
+<section class="band deep" id="privacidad">
+  <div class="in">
+    <div class="head">
+      <h2><span class="es">Tus documentos se quedan contigo</span><span class="en">Your documents stay with you</span></h2>
+    </div>
+    <div class="priv">
+      <div><h3><span class="es">Corre en tu computadora</span><span class="en">Runs on your computer</span></h3><p class="es">Los scripts usan solo Python estándar y no se conectan a internet. El buscador mira nombres y fechas, y el contenido solo cuando le pides buscar por tema.</p><p class="en">The scripts use only standard Python and never connect to the internet. The finder looks at names and dates, and at contents only when you ask it to search by topic.</p></div>
+      <div><h3><span class="es">Claude lee lo de siempre</span><span class="en">Claude reads what it always reads</span></h3><p class="es">El texto va a Claude como en cualquier conversación, bajo los términos de tu cuenta. No mandes lo que tu contrato o tu empresa no permitan compartir con una IA.</p><p class="en">The text goes to Claude like in any conversation, under your account's terms. Don't send anything your contract or company doesn't let you share with an AI.</p></div>
+      <div><h3><span class="es">No actúa por su cuenta</span><span class="en">It doesn't act on its own</span></h3><p class="es">Redacta correos, tickets y preguntas, pero nunca los envía ni crea nada sin preguntarte. No modifica tus archivos y no muestra contraseñas ni claves que encuentre.</p><p class="en">It drafts emails, tickets and questions, but never sends or creates anything without asking. It doesn't modify your files or show passwords or keys it finds.</p></div>
+      <div><h3><span class="es">Voces</span><span class="en">Voices</span></h3><p class="es">Sistema y Piper son 100 % locales. Edge manda el guion de audio a Microsoft; Tu servidor lo manda al servidor que configures.</p><p class="en">System and Piper are 100% local. Edge sends the audio script to Microsoft; Your server sends it to the server you set up.</p></div>
+    </div>
+
+    <div class="faq">
+      <h2><span class="es">Preguntas frecuentes</span><span class="en">Questions</span></h2>
+      <div>
+        <details><summary><span class="es">¿Cuesta algo?</span><span class="en">Does it cost anything?</span></summary><p class="es">No. Es gratis y de código abierto (MIT), y usa tu suscripción de Claude. No necesitas claves de API.</p><p class="en">No. It's free and open source (MIT) and uses your Claude subscription. No API keys needed.</p></details>
+        <details><summary><span class="es">¿Funciona con documentos en inglés?</span><span class="en">Does it work with documents in English?</span></summary><p class="es">Sí. Te responde en tu idioma.</p><p class="en">Yes. It answers in your language; the plugin's command names are in Spanish.</p></details>
+        <details><summary><span class="es">¿Y si el PDF es escaneado?</span><span class="en">What if the PDF is scanned?</span></summary><p class="es">Te avisa y Claude mira las páginas como imágenes.</p><p class="en">It warns you and Claude looks at the pages as images.</p></details>
+        <details><summary><span class="es">¿Inventa cosas?</span><span class="en">Does it make things up?</span></summary><p class="es">Está instruido para citar la página o sección de todo, escribir «No lo dice» cuando algo falta y marcar sus deducciones como supuestos. Para decisiones importantes, revisa las citas.</p><p class="en">It's instructed to cite the page or section for everything, write "Not stated" when something is missing and flag its inferences as assumptions. For important decisions, check the citations.</p></details>
+        <details><summary><span class="es">La voz suena robótica o en otro idioma</span><span class="en">The voice sounds robotic or in the wrong language</span></summary><p class="es">Usa /perezoso:voz y elige Edge, Piper o tu servidor. Para mejorar la del sistema, instala una voz en español en la configuración de idioma y voz de tu compu.</p><p class="en">Use /perezoso:voz and pick Edge, Piper or your server. To improve the system voice, install one in your language in your computer's language and speech settings.</p></details>
+        <details><summary><span class="es">¿Cómo lo actualizo?</span><span class="en">How do I update it?</span></summary><p class="es">Desde el menú /plugin → Marketplaces → perezoso → actualizar.</p><p class="en">From the /plugin menu → Marketplaces → perezoso → update.</p></details>
+        <details><summary><span class="es">¿Cómo ayudo a mejorarlo?</span><span class="en">How can I help improve it?</span></summary><p class="es">Abre un issue o un pull request en GitHub: más formatos, más modos, mejores palabras para el detector de trampas y traducciones.</p><p class="en">Open an issue or a pull request on GitHub: more formats, more modes, better words for the trap detector and translations.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px">
+  <div class="in">
+    <span class="es">Perezoso · un regalo de Starbots para la comunidad · Licencia MIT</span>
+    <span class="en">Perezoso · a gift from Starbots to the community · MIT license</span>
+    <nav aria-label="Enlaces">
+      <a href="https://github.com/Lu1Startbots/perezoso">GitHub</a>
+      <a href="https://github.com/Lu1Startbots/perezoso/releases/latest"><span class="es">Descargas</span><span class="en">Downloads</span></a>
+      <a href="https://github.com/Lu1Startbots/perezoso/issues/new/choose"><span class="es">Reportar un problema</span><span class="en">Report a problem</span></a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+  const root = document.documentElement;
+  const btn = document.getElementById('lang');
+  const art = document.getElementById('art');
+  const apply = l => {
+    root.dataset.lang = l;
+    root.lang = l;
+    btn.textContent = l === 'en' ? 'Español' : 'English';
+    btn.setAttribute('aria-label', l === 'en' ? 'Ver en español' : 'View in English');
+    document.title = l === 'en' ? 'Perezoso for Claude' : 'Perezoso para Claude';
+    art.setAttribute('aria-label', art.dataset[l]);
+  };
+  apply(root.dataset.lang === 'en' ? 'en' : 'es');
+  btn.addEventListener('click', () => {
+    const l = root.dataset.lang === 'en' ? 'es' : 'en';
+    apply(l);
+    try { localStorage.setItem('perezoso-lang', l); } catch (_) {}
+  });
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('.cp');
+    if (!b) return;
+    const t = b.closest('.code').querySelector('pre').textContent.trim();
+    const en = root.dataset.lang === 'en';
+    const old = b.innerHTML;
+    try { await navigator.clipboard.writeText(t); b.textContent = en ? 'Copied' : 'Copiado'; }
+    catch (_) { b.textContent = en ? 'Select it' : 'Selecciónalo'; }
+    setTimeout(() => { b.innerHTML = old; }, 1800);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+name: Idea o mejora / Feature idea
+description: Propón algo nuevo para Perezoso.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: ¿Qué te gustaría que hiciera?
+      placeholder: Ej. un modo que arme la propuesta comercial a partir del documento.
+    validations:
+      required: true
+  - type: textarea
+    id: para-que
+    attributes:
+      label: ¿Para qué te serviría?
+      description: Cuéntanos el caso real (sin datos privados).
+  - type: checkboxes
+    id: ayuda
+    attributes:
+      label: ¿Te animas a hacerlo?
+      options:
+        - label: Me gustaría mandar el pull request yo (mira CONTRIBUTING.md)

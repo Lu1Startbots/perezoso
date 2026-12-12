@@ -1,0 +1,16 @@
+{
+  "name": "perezoso",
+  "owner": {
+    "name": "Luis Rendón (Starbots)"
+  },
+  "description": "Perezoso 🦥: Claude lee por ti tus documentos de requerimientos y tus proyectos.",
+  "plugins": [
+    {
+      "name": "perezoso",
+      "source": "./",
+      "description": "Claude encuentra tu documento sin rutas, lo lee completo y te lo explica: resumen, requerimientos, preguntas para el cliente, historias, riesgos, estimación, backlog, proyecto entero y audio.",
+      "category": "productivity",
+      "tags": ["requerimientos", "documentos", "resumen", "español", "pdf", "word", "excel"]
+    }
+  ]
+}
