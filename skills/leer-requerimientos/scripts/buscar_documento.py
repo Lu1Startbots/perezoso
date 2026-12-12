@@ -226,6 +226,21 @@ def carpetas_usuario() -> list:
     return final
 
 
+EJEMPLO = "🦥 ejemplo de Perezoso"
+PIDE_EJEMPLO = ("ejemplo", "demo", "prueba")
+
+
+def carpeta_ejemplos():
+    """La carpeta ejemplos/ del plugin, para probarlo sin documentos propios."""
+    aqui = os.path.dirname(os.path.abspath(__file__))
+    for base in (os.environ.get("CLAUDE_PLUGIN_ROOT", ""), os.path.join(aqui, os.pardir, os.pardir, os.pardir)):
+        if base:
+            d = os.path.normpath(os.path.join(base, "ejemplos"))
+            if os.path.isdir(d):
+                return d
+    return None
+
+
 def recorrer(base: str, profundidad: int, limite: list, fin: float):
     base = os.path.abspath(base)
     nivel_base = base.rstrip(os.sep).count(os.sep)
@@ -356,6 +371,12 @@ def buscar(pista: str, donde: list, maximo: int, forzar_contenido: bool, presupu
     for base, prof, etiqueta in carpetas_usuario():
         for f in recorrer(base, prof, limite, fin):
             agregar(f, etiqueta, 0)
+    ejemplos = carpeta_ejemplos()
+    if ejemplos:
+        for f in recorrer(ejemplos, 1, [50], time.time() + 2):
+            if not f.lower().endswith(".md"):  # el .md es copia de la v2
+                agregar(f, EJEMPLO, 0)
+    pide_ejemplo = any(p in norm(pista) for p in PIDE_EJEMPLO)
 
     # 1. portapapeles
     copiados, _ = fut_portapapeles.result()
@@ -395,6 +416,11 @@ def buscar(pista: str, donde: list, maximo: int, forzar_contenido: bool, presupu
         if toks and sn < 0.5 and "📋 lo que copiaste" in c["origenes"]:
             p -= 120  # lo copiado puede ser viejo: si no se parece a la pista, no manda
             c["copiado_no_coincide"] = True
+        if EJEMPLO in c["origenes"]:
+            # el demo solo gana si lo piden; nunca le quita el puesto a tus documentos
+            p += 60 if pide_ejemplo else (-10 if sn >= 0.5 else -60)
+            if pide_ejemplo or sn >= 0.5:
+                motivos.append("documento de ejemplo del plugin")
         if suena_a_requerimientos(c["nombre"]):
             p += 14
             motivos.append("suena a requerimientos")

@@ -1,7 +1,7 @@
 {
   "name": "perezoso",
   "displayName": "Perezoso 🦥 — Claude lee por ti",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "¿Te da pereza leer? Claude encuentra tu documento sin rutas (lo que copiaste, lo último que abriste o por nombre aproximado), lo lee completo y te lo explica: resumen de 1 minuto, requerimientos con su fuente, huecos, preguntas para el cliente, historias de usuario, riesgos, estimación, backlog, tu proyecto entero explicado y hasta te lo lee en voz alta con la voz que elijas. PDF, Word, Excel, PowerPoint y más. Usa tu suscripción de Claude.",
   "author": {
     "name": "Luis Rendón (Starbots)",

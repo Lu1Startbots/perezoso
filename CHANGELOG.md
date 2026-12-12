@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.0.1 — 2026-12-12
+- El buscador ahora encuentra el documento de ejemplo del plugin (`/perezoso:leer soda` o "léeme el ejemplo") aunque estés en cualquier carpeta. Solo aparece si lo pides: nunca le gana a tus documentos.
+
 ## 1.0.0 — 2026-12-12
 Primera versión para la comunidad.
 - Skill `leer-requerimientos` que se activa sola al hablar de documentos o de "pereza de leer".
