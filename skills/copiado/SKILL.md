@@ -3,6 +3,7 @@ name: copiado
 description: 🦥 Lee lo que copiaste — un archivo (Ctrl+C en el Explorador / Cmd+C en Finder) o un texto de un correo, chat o página — y te lo explica
 argument-hint: "[opcional: qué quieres que haga con eso]"
 disable-model-invocation: true
+allowed-tools: Bash(python "${CLAUDE_PLUGIN_ROOT}/skills/leer-requerimientos/scripts/*") Bash(python "${CLAUDE_PLUGIN_ROOT}/skills/leer-requerimientos/scripts/*" *) Bash(python3 "${CLAUDE_PLUGIN_ROOT}/skills/leer-requerimientos/scripts/*") Bash(python3 "${CLAUDE_PLUGIN_ROOT}/skills/leer-requerimientos/scripts/*" *)
 ---
 
 Perezoso 🦥 — leer lo que el usuario copió.
@@ -14,3 +15,5 @@ Perezoso 🦥 — leer lo que el usuario copió.
 5. Por defecto aplica el modo **informe** (`${CLAUDE_PLUGIN_ROOT}/skills/leer-requerimientos/modos/informe.md`); si es un texto corto (un correo, un mensaje), usa el modo **resumen**.
 
 Instrucciones extra del usuario: $ARGUMENTS
+
+**Sin pedir permiso a cada paso:** llama a los scripts con la ruta completa entre comillas, tal cual: `python "${CLAUDE_PLUGIN_ROOT}/skills/leer-requerimientos/scripts/NOMBRE.py" …` (`python3` en Mac/Linux). Así quedan aprobados de antemano.

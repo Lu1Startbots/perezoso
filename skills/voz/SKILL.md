@@ -3,6 +3,7 @@ name: voz
 description: 🦥 Elige la voz con la que Perezoso te lee — la de tu compu, voces neuronales de Edge, Piper local, tu servidor de voz (VoiceStudio, Kokoro…) o cualquier repo de voz de GitHub — pruébala y guárdala
 argument-hint: "[opcional: motor o voz, ej. 'edge, María de Costa Rica']"
 disable-model-invocation: true
+allowed-tools: Bash(python "${CLAUDE_PLUGIN_ROOT}/skills/leer-requerimientos/scripts/*") Bash(python "${CLAUDE_PLUGIN_ROOT}/skills/leer-requerimientos/scripts/*" *) Bash(python3 "${CLAUDE_PLUGIN_ROOT}/skills/leer-requerimientos/scripts/*") Bash(python3 "${CLAUDE_PLUGIN_ROOT}/skills/leer-requerimientos/scripts/*" *)
 ---
 
 Ayuda al usuario a elegir, probar y guardar la voz de Perezoso 🦥.
@@ -22,3 +23,5 @@ Script: `${CLAUDE_PLUGIN_ROOT}/skills/leer-requerimientos/scripts/hablar.py` (ej
 6. **Claves:** nunca escribas una clave o token en archivos ni en el chat. Si el servidor pide clave, explícale que la ponga él en una variable de entorno (Windows: `setx PEREZOSO_TTS_KEY "su-clave"` y abrir una terminal nueva; Mac/Linux: `export PEREZOSO_TTS_KEY=su-clave` en su perfil) y guarda solo el nombre de la variable con `--clave-env PEREZOSO_TTS_KEY`.
 
 Si el motor elegido falla al usarlo, el script cae solo a la voz del sistema para que igual lo escuche, y avisa qué falló.
+
+**Sin pedir permiso a cada paso:** llama a los scripts con la ruta completa entre comillas, tal cual: `python "${CLAUDE_PLUGIN_ROOT}/skills/leer-requerimientos/scripts/NOMBRE.py" …` (`python3` en Mac/Linux). Así quedan aprobados de antemano.

@@ -545,7 +545,9 @@ def main(argv=None) -> int:
         f.write(limpio)
 
     palabras = len(limpio.split())
-    minutos = max(1, round(palabras / PALABRAS_POR_MINUTO_VOZ))
+    segundos = palabras * 60 / PALABRAS_POR_MINUTO_VOZ
+    duracion = (f"{max(5, round(segundos / 5) * 5)} s" if segundos < 60
+                else f"{round(segundos / 60)} min")
     o.timeout = 180 + palabras
     if args.directo and motor != "sistema":
         print("⚠ --directo solo funciona con el motor sistema; creo el archivo y lo abro.")
@@ -555,7 +557,7 @@ def main(argv=None) -> int:
     if salida:
         os.makedirs(os.path.dirname(os.path.abspath(salida)), exist_ok=True)
 
-    print(f"🦥 Preparando ~{minutos} min de audio ({palabras} palabras) con el motor {motor}…")
+    print(f"🦥 Preparando ~{duracion} de audio ({palabras} palabras) con el motor {motor}…")
     try:
         codigo = MOTORES[motor](guion, salida, o)
     except subprocess.TimeoutExpired:
@@ -574,7 +576,7 @@ def main(argv=None) -> int:
             return codigo
     if salida and os.path.exists(salida):
         mb = os.path.getsize(salida) / 1_048_576
-        print(f"🎧 Audio listo: {salida} ({mb:.1f} MB, ~{minutos} min)")
+        print(f"🎧 Audio listo: {salida} ({mb:.1f} MB, ~{duracion})")
         if not args.no_abrir:
             _abrir(salida)
             print("▶  Abierto en tu reproductor.")

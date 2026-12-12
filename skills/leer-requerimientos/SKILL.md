@@ -2,6 +2,7 @@
 name: leer-requerimientos
 description: Lee por el usuario documentos de requerimientos, o un proyecto entero, y se los explica para que no tenga que leer ni una línea. Úsala cuando el usuario comparta, adjunte, copie o mencione un documento (PRD, SRS, RFP, pliego o cartel de licitación, términos de referencia, brief, alcance, propuesta, cotización, historias de usuario, casos de uso, acta, especificación, contrato de desarrollo) en PDF, Word, Excel, PowerPoint, Markdown, HTML o texto; cuando diga que le da pereza leer, "léeme esto", "¿qué dice este documento?", "explícame mi proyecto" o "¿de qué va esta carpeta?", aunque no nombre la skill ni diga dónde está el archivo (ella lo encuentra). Entrega resumen de 1 minuto, requerimientos con su fuente, huecos y contradicciones, preguntas para el cliente, historias de usuario, riesgos, estimación, checklist, comparación de versiones, backlog y versión en audio. Also for requirement documents in English.
 license: MIT
+allowed-tools: Bash(python "${CLAUDE_SKILL_DIR}/scripts/*") Bash(python "${CLAUDE_SKILL_DIR}/scripts/*" *) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/*") Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/*" *)
 ---
 
 # Perezoso 🦥 — Claude lee por ti
@@ -21,6 +22,8 @@ La persona **no quiere leer**. Tu trabajo: encontrar el documento sin hacerle es
 ## Scripts
 
 Están en `${CLAUDE_SKILL_DIR}/scripts/` (si ves la variable sin reemplazar, es la carpeta `scripts/` junto a este archivo). Solo usan Python estándar: `python3` en Mac/Linux, `python` en Windows (si uno falla, prueba el otro). Abajo se escribe `PY` y `S` = carpeta de scripts.
+
+**Escribe siempre la ruta completa entre comillas, tal cual aparece aquí** (por ejemplo `python "${CLAUDE_SKILL_DIR}/scripts/buscar_documento.py" "soda"`): así los scripts quedan aprobados de antemano y la persona no tiene que dar permiso en cada paso. No los encadenes con `&&` ni `;`: una llamada por comando.
 
 | Script | Para qué |
 |---|---|

@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.0.2 — 2026-12-12
+- Sin permisos a cada paso: los comandos y la skill dejan aprobados de antemano solo los scripts del propio plugin (`allowed-tools`). Lo demás sigue pidiendo permiso.
+- `/perezoso:copiado` acepta textos cortos (un mensaje o un correo breve), no solo textos largos.
+- La voz dice la duración real de audios cortos ("~10 s" en vez de "~1 min").
+- README y página: cómo actualizar desde la terminal.
+
 ## 1.0.1 — 2026-12-12
 - El buscador ahora encuentra el documento de ejemplo del plugin (`/perezoso:leer soda` o "léeme el ejemplo") aunque estés en cualquier carpeta. Solo aparece si lo pides: nunca le gana a tus documentos.
 

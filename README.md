@@ -144,7 +144,9 @@ En la carpeta [`ejemplos/`](ejemplos/) hay un documento de requerimientos fictic
 
 **La voz suena robótica o en inglés.** Usa `/perezoso:voz` y elige Edge, Piper o tu servidor. Para mejorar la voz del sistema, instala una en español: Windows → Configuración → Hora e idioma → Voz → Agregar voces. Mac → Ajustes → Accesibilidad → Contenido leído.
 
-**¿Cómo lo actualizo?** Desde el menú `/plugin` → Marketplaces → perezoso → actualizar.
+**¿Cómo lo actualizo?** En la terminal: `claude plugin marketplace update perezoso` y luego `claude plugin update perezoso@perezoso`. También desde el menú `/plugin` → Marketplaces → perezoso. Después abre una sesión nueva de Claude Code.
+
+**¿Me va a pedir permiso a cada rato?** No para sus propios scripts: Perezoso deja aprobados de antemano solo los scripts que trae (buscar, extraer, revisar, comparar y hablar). Cualquier otra cosa, como instalar una voz o leer un archivo fuera de tu carpeta, te sigue pidiendo permiso.
 
 ---
 

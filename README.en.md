@@ -60,6 +60,12 @@ Try it with the bundled sample: `/perezoso:leer soda`.
 - Perezoso never sends emails, creates tickets or uploads files on its own: it drafts them and asks you.
 - System and Piper voices are 100% local; Edge sends the audio script to Microsoft; a server voice goes to the server you configure. Server keys live in an environment variable, never in files.
 
+## Updating
+
+`claude plugin marketplace update perezoso`, then `claude plugin update perezoso@perezoso` (or use the `/plugin` menu), and open a new Claude Code session.
+
+Perezoso pre-approves only its own bundled scripts, so you aren't asked at every step; anything else (installing a voice, reading files outside your folder) still asks for permission.
+
 ## Contributing
 
 Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). To try your changes locally: `claude --plugin-dir .`

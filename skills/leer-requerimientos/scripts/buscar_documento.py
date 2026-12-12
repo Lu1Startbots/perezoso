@@ -506,8 +506,8 @@ def buscar(pista: str, donde: list, maximo: int, forzar_contenido: bool, presupu
 
 def guardar_texto_copiado() -> int:
     _, texto = portapapeles()
-    if len(texto.strip()) < 200:
-        print("El portapapeles no tiene un texto largo (copia el texto del documento o correo y vuelve a intentar).")
+    if len(texto.strip()) < 20:
+        print("El portapapeles no tiene texto (copia el texto del documento, correo o mensaje y vuelve a intentar).")
         return 1
     carpeta = os.path.join(tempfile.gettempdir(), "perezoso")
     os.makedirs(carpeta, exist_ok=True)
