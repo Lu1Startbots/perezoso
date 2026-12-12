@@ -2,7 +2,7 @@
 name: leer-requerimientos
 description: Lee por el usuario documentos de requerimientos, o un proyecto entero, y se los explica para que no tenga que leer ni una línea. Úsala cuando el usuario comparta, adjunte, copie o mencione un documento (PRD, SRS, RFP, pliego o cartel de licitación, términos de referencia, brief, alcance, propuesta, cotización, historias de usuario, casos de uso, acta, especificación, contrato de desarrollo) en PDF, Word, Excel, PowerPoint, Markdown, HTML o texto; cuando diga que le da pereza leer, "léeme esto", "¿qué dice este documento?", "explícame mi proyecto" o "¿de qué va esta carpeta?", aunque no nombre la skill ni diga dónde está el archivo (ella lo encuentra). Entrega resumen de 1 minuto, requerimientos con su fuente, huecos y contradicciones, preguntas para el cliente, historias de usuario, riesgos, estimación, checklist, comparación de versiones, backlog y versión en audio. Also for requirement documents in English.
 license: MIT
-allowed-tools: Bash(python "${CLAUDE_SKILL_DIR}/scripts/*") Bash(python "${CLAUDE_SKILL_DIR}/scripts/*" *) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/*") Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/*" *)
+allowed-tools: Read(${CLAUDE_SKILL_DIR}/**) Read(~/.perezoso/textos/**) Edit(~/.perezoso/textos/**) Bash(python "${CLAUDE_SKILL_DIR}/scripts/buscar_documento.py" *) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/buscar_documento.py" *) Bash(py "${CLAUDE_SKILL_DIR}/scripts/buscar_documento.py" *) Bash(python "${CLAUDE_SKILL_DIR}/scripts/extraer_texto.py" *) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/extraer_texto.py" *) Bash(py "${CLAUDE_SKILL_DIR}/scripts/extraer_texto.py" *) Bash(python "${CLAUDE_SKILL_DIR}/scripts/detectar_ambiguedades.py" *) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/detectar_ambiguedades.py" *) Bash(py "${CLAUDE_SKILL_DIR}/scripts/detectar_ambiguedades.py" *) Bash(python "${CLAUDE_SKILL_DIR}/scripts/comparar_versiones.py" *) Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/comparar_versiones.py" *) Bash(py "${CLAUDE_SKILL_DIR}/scripts/comparar_versiones.py" *) PowerShell(python "${CLAUDE_SKILL_DIR}/scripts/buscar_documento.py" *) PowerShell(python3 "${CLAUDE_SKILL_DIR}/scripts/buscar_documento.py" *) PowerShell(py "${CLAUDE_SKILL_DIR}/scripts/buscar_documento.py" *) PowerShell(python "${CLAUDE_SKILL_DIR}/scripts/extraer_texto.py" *) PowerShell(python3 "${CLAUDE_SKILL_DIR}/scripts/extraer_texto.py" *) PowerShell(py "${CLAUDE_SKILL_DIR}/scripts/extraer_texto.py" *) PowerShell(python "${CLAUDE_SKILL_DIR}/scripts/detectar_ambiguedades.py" *) PowerShell(python3 "${CLAUDE_SKILL_DIR}/scripts/detectar_ambiguedades.py" *) PowerShell(py "${CLAUDE_SKILL_DIR}/scripts/detectar_ambiguedades.py" *) PowerShell(python "${CLAUDE_SKILL_DIR}/scripts/comparar_versiones.py" *) PowerShell(python3 "${CLAUDE_SKILL_DIR}/scripts/comparar_versiones.py" *) PowerShell(py "${CLAUDE_SKILL_DIR}/scripts/comparar_versiones.py" *)
 ---
 
 # Perezoso 🦥 — Claude lee por ti
@@ -21,9 +21,9 @@ La persona **no quiere leer**. Tu trabajo: encontrar el documento sin hacerle es
 
 ## Scripts
 
-Están en `${CLAUDE_SKILL_DIR}/scripts/` (si ves la variable sin reemplazar, es la carpeta `scripts/` junto a este archivo). Solo usan Python estándar: `python3` en Mac/Linux, `python` en Windows (si uno falla, prueba el otro). Abajo se escribe `PY` y `S` = carpeta de scripts.
+Están en `${CLAUDE_SKILL_DIR}/scripts/` (si ves la variable sin reemplazar, es la carpeta `scripts/` junto a este archivo). Solo usan Python estándar: `python3` en Mac/Linux, `python` en Windows (si uno falla, prueba el otro; en Windows también `py`). Abajo se escribe `PY` y `S` = carpeta de scripts.
 
-**Escribe siempre la ruta completa entre comillas, tal cual aparece aquí** (por ejemplo `python "${CLAUDE_SKILL_DIR}/scripts/buscar_documento.py" "soda"`): así los scripts quedan aprobados de antemano y la persona no tiene que dar permiso en cada paso. No los encadenes con `&&` ni `;`: una llamada por comando.
+**Escribe siempre la ruta completa entre comillas, tal cual aparece aquí** (por ejemplo `python "${CLAUDE_SKILL_DIR}/scripts/buscar_documento.py" "soda"`), una llamada por comando, sin `&&` ni `;`. Así buscar, extraer, revisar y comparar quedan aprobados de antemano y la persona no da permiso a cada paso. También puedes leer y escribir sin pedir permiso en `~/.perezoso/textos/` (ahí van los textos extraídos; se borran solos a los 7 días). Crear audio con `hablar.py` sí pide permiso, porque según la voz puede usar internet.
 
 | Script | Para qué |
 |---|---|
@@ -53,7 +53,7 @@ Revisa en este orden y quédate con lo primero que aplique:
 
 - Casi todo: `PY "S/extraer_texto.py" "RUTA"` (o varias rutas, o una carpeta).
   - Conserva títulos (`#`), numeración de Word (3.1, RF-01…), páginas aproximadas (`--- pág. ~N ---`), tablas, hojas y filas de Excel, diapositivas y notas, comentarios de revisión y notas al pie.
-  - Si el texto es largo, lo guarda en un .txt temporal y te da la ruta + un índice con números de línea: **léelo completo** con Read por partes (offset/limit ~400 líneas).
+  - Si el texto es largo, lo guarda en un .txt dentro de `~/.perezoso/textos/` y te da la ruta + un índice con números de línea: **léelo completo** con Read por partes (offset/limit ~400 líneas).
   - Los avisos ⚠ importan (control de cambios, comentarios, hojas ocultas, páginas escaneadas, imágenes): cuéntaselos al usuario si cambian la lectura. Con `--imagenes` extrae diagramas y mockups para que los mires.
 - **PDF:** el script lo intenta; si avisa que no hay extractor o que hay páginas escaneadas, lee el PDF (o esas páginas) con Read (`pages: "1-20"`, `"21-40"`…).
 - **.doc/.xls/.ppt viejos:** se convierten si hay LibreOffice; si no, pide "Guardar como" .docx/.xlsx/.pptx o PDF.

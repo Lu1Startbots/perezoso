@@ -18,10 +18,9 @@ import difflib
 import os
 import re
 import sys
-import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from extraer_texto import extraer, miles, utf8_stdout  # noqa: E402
+from extraer_texto import carpeta_textos, extraer, miles, utf8_stdout  # noqa: E402
 
 LIMITE_PANTALLA = 25_000
 SENSIBLE = re.compile(
@@ -160,7 +159,7 @@ def main(argv=None) -> int:
         cabecera.append("No hay diferencias de texto entre las dos versiones.")
     reporte = "\n".join(cabecera) + "\n" + "\n\n".join(lineas) + "\n"
     if args.salida or (len(reporte) > LIMITE_PANTALLA and not args.todo):
-        destino = args.salida or os.path.join(tempfile.gettempdir(), "perezoso", "comparacion.txt")
+        destino = args.salida or os.path.join(carpeta_textos(), "comparacion.txt")
         os.makedirs(os.path.dirname(os.path.abspath(destino)), exist_ok=True)
         with open(destino, "w", encoding="utf-8") as f:
             f.write(reporte)

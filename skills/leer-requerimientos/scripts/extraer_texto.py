@@ -34,6 +34,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
@@ -1099,18 +1100,41 @@ def _indice(texto: str, max_items: int = 80) -> list:
     return items
 
 
+DIAS_TEXTOS = 7
+
+
+def carpeta_textos(sub: str = "") -> str:
+    """~/.perezoso/textos: aquí van los textos sacados de tus documentos.
+
+    El plugin le permite a Claude leer y escribir SOLO esta carpeta sin pedirte permiso
+    (además de sus propios archivos). Lo que tenga más de 7 días se borra solo.
+    """
+    raiz = os.path.join(os.path.expanduser("~"), ".perezoso", "textos")
+    limite = time.time() - DIAS_TEXTOS * 86400
+    if os.path.isdir(raiz):
+        for actual, _, archivos in os.walk(raiz):
+            for n in archivos:
+                p = os.path.join(actual, n)
+                try:
+                    if os.path.getmtime(p) < limite:
+                        os.remove(p)
+                except OSError:
+                    pass
+    carpeta = os.path.join(raiz, sub) if sub else raiz
+    os.makedirs(carpeta, exist_ok=True)
+    return carpeta
+
+
 def _ruta_temporal(archivos: list) -> str:
     clave = "|".join(os.path.abspath(a) + str(os.path.getmtime(a) if os.path.exists(a) else "") for a in archivos)
     h = hashlib.sha1(clave.encode("utf-8")).hexdigest()[:8]
     base = os.path.splitext(os.path.basename(archivos[0]))[0] if len(archivos) == 1 else "varios-documentos"
     base = re.sub(r"[^\w.-]+", "_", base)[:60]
-    carpeta = os.path.join(tempfile.gettempdir(), "perezoso")
-    os.makedirs(carpeta, exist_ok=True)
-    return os.path.join(carpeta, f"{base}-{h}.txt")
+    return os.path.join(carpeta_textos(), f"{base}-{h}.txt")
 
 
 def extraer_imagenes(archivos: list) -> list:
-    carpeta = os.path.join(tempfile.gettempdir(), "perezoso", "imagenes")
+    carpeta = carpeta_textos("imagenes")
     os.makedirs(carpeta, exist_ok=True)
     guardadas = []
     for a in archivos:

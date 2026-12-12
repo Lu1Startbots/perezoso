@@ -40,14 +40,13 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
 import time
 import unicodedata
 from datetime import datetime
 from urllib.parse import unquote, urlparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from extraer_texto import SOPORTADOS, extraer, utf8_stdout  # noqa: E402
+from extraer_texto import SOPORTADOS, carpeta_textos, extraer, utf8_stdout  # noqa: E402
 
 DOC_FUERTES = {".pdf", ".docx", ".docm", ".doc", ".odt", ".rtf", ".pptx", ".ppt", ".odp", ".xlsx", ".xlsm", ".xls", ".ods"}
 DOC_TEXTO = {".md", ".markdown", ".txt", ".html", ".htm", ".csv", ".feature", ".rst", ".adoc"}
@@ -509,9 +508,7 @@ def guardar_texto_copiado() -> int:
     if len(texto.strip()) < 20:
         print("El portapapeles no tiene texto (copia el texto del documento, correo o mensaje y vuelve a intentar).")
         return 1
-    carpeta = os.path.join(tempfile.gettempdir(), "perezoso")
-    os.makedirs(carpeta, exist_ok=True)
-    destino = os.path.join(carpeta, "texto-copiado.txt")
+    destino = os.path.join(carpeta_textos(), "texto-copiado.txt")
     with open(destino, "w", encoding="utf-8") as f:
         f.write(texto)
     print(f"📋 Guardé el texto que copiaste ({len(texto.split())} palabras) en: {destino}")

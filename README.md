@@ -126,6 +126,7 @@ En la carpeta [`ejemplos/`](ejemplos/) hay un documento de requerimientos fictic
 - El texto que Claude lee viaja a Claude como cualquier conversación, bajo los términos de tu cuenta. No mandes documentos que tu contrato o tu empresa no te permitan compartir con una IA.
 - Perezoso nunca envía correos, crea tickets ni sube archivos por su cuenta: solo los redacta y te pregunta.
 - El buscador solo lee nombres y fechas de archivos (y el contenido cuando le pides buscar por tema).
+- El texto que saca de tus documentos queda en `~/.perezoso/textos/` y se borra solo a los 7 días.
 - Las voces **sistema** y **piper** son 100 % locales. **edge** manda el guion de audio a Microsoft; **servidor** lo manda al servidor que tú configures.
 
 ---
@@ -138,7 +139,7 @@ En la carpeta [`ejemplos/`](ejemplos/) hay un documento de requerimientos fictic
 
 **¿Y si el PDF es escaneado?** Claude mira las páginas como imágenes.
 
-**¿Y documentos de 300 páginas?** Sí: el texto se guarda en un archivo temporal y Claude lo lee completo por partes. Para varios documentos enormes usa un agente aparte (`auditor-requerimientos`) para no llenar tu conversación.
+**¿Y documentos de 300 páginas?** Sí: el texto se guarda en `~/.perezoso/textos/` y Claude lo lee completo por partes. Para varios documentos enormes usa un agente aparte (`auditor-requerimientos`) para no llenar tu conversación.
 
 **¿Inventa cosas?** Está instruido para citar la página o sección de todo lo que dice, escribir "No lo dice" cuando algo falta y marcar sus deducciones como supuestos. Igual, para decisiones importantes revisa las citas.
 
@@ -146,7 +147,7 @@ En la carpeta [`ejemplos/`](ejemplos/) hay un documento de requerimientos fictic
 
 **¿Cómo lo actualizo?** En la terminal: `claude plugin marketplace update perezoso` y luego `claude plugin update perezoso@perezoso`. También desde el menú `/plugin` → Marketplaces → perezoso. Después abre una sesión nueva de Claude Code.
 
-**¿Me va a pedir permiso a cada rato?** No para sus propios scripts: Perezoso deja aprobados de antemano solo los scripts que trae (buscar, extraer, revisar, comparar y hablar). Cualquier otra cosa, como instalar una voz o leer un archivo fuera de tu carpeta, te sigue pidiendo permiso.
+**¿Me va a pedir permiso a cada rato?** No. Mientras usas un comando de Perezoso, Claude usa sin preguntarte solo lo del propio plugin: sus instrucciones, sus 4 scripts de lectura (buscar, extraer, revisar y comparar) y su carpeta `~/.perezoso/textos/`. Crear el audio, instalar una voz o abrir directamente un PDF escaneado fuera de tu carpeta sí te pide permiso.
 
 ---
 

@@ -183,6 +183,15 @@ def elegir_motor(pedido: str | None, pref: dict) -> str:
 
 # ───────────── reproducir ─────────────
 
+EXT_AUDIO = (".wav", ".mp3", ".aiff", ".aif", ".ogg", ".opus", ".flac", ".m4a", ".aac")
+
+
+def _sin_ext_audio(ruta: str) -> str:
+    """Quita la extensión solo si es de audio ("Pliego v2.1" se queda igual)."""
+    raiz, ext = os.path.splitext(ruta)
+    return raiz if ext.lower() in EXT_AUDIO else ruta
+
+
 def _abrir(ruta: str) -> None:
     sistema = platform.system()
     try:
@@ -553,7 +562,11 @@ def main(argv=None) -> int:
         print("⚠ --directo solo funciona con el motor sistema; creo el archivo y lo abro.")
     directo = args.directo and motor == "sistema"
     extension = o.extension or EXTENSION.get(motor) or (".aiff" if platform.system() == "Darwin" else ".wav")
-    salida = None if directo else (args.guardar or base + extension)
+    # --guardar con extensión de audio se respeta; sin extensión, la pone el motor
+    pedida = None
+    if args.guardar:
+        pedida = args.guardar if args.guardar != _sin_ext_audio(args.guardar) else args.guardar + extension
+    salida = None if directo else (pedida or base + extension)
     if salida:
         os.makedirs(os.path.dirname(os.path.abspath(salida)), exist_ok=True)
 
@@ -568,8 +581,7 @@ def main(argv=None) -> int:
             print("↪ Probando con la voz del sistema para que igual lo escuches…")
             o.voz = ""
             ext_sistema = ".aiff" if platform.system() == "Darwin" else ".wav"
-            salida = None if args.directo else (os.path.splitext(args.guardar)[0] + ext_sistema if args.guardar
-                                                 else base + ext_sistema)
+            salida = None if args.directo else (_sin_ext_audio(args.guardar) if args.guardar else base) + ext_sistema
             codigo = motor_sistema(guion, salida, o)
         if codigo != 0:
             print("CLAUDE: entrega el guion como texto y sugiere el lector en voz alta del teléfono o del navegador.")

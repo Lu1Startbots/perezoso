@@ -12,15 +12,15 @@ Rutas de documentos o de una carpeta, la carpeta de scripts de Perezoso y el mod
 
 ## Procedimiento
 1. **Inventario:** lista los archivos con tamaño y fecha. Si hay versiones del mismo documento, trabaja con la más nueva y menciona las otras.
-2. **Extrae:** `python3 "<scripts>/extraer_texto.py" <rutas> --salida "<temporal>/perezoso-auditoria.txt"` (en Windows `python`). Lee los avisos ⚠.
+2. **Extrae:** `python3 "<scripts>/extraer_texto.py" <rutas> --salida "~/.perezoso/textos/perezoso-auditoria.txt"` (en Windows `python`). Lee los avisos ⚠.
 3. **Lee completo** el .txt con Read por bloques de ~400 líneas, de principio a fin. No te saltes anexos, tablas ni comentarios de revisión. Para PDFs escaneados o sin extractor, usa Read sobre el PDF por rangos de páginas.
 4. **Notas estructuradas** mientras lees: ID, texto del requerimiento, tipo (funcional / no funcional / restricción / entregable / condición comercial), fuente (archivo + página o sección).
-5. **Ambigüedades:** `python3 "<scripts>/detectar_ambiguedades.py" "<temporal>/perezoso-auditoria.txt"` y filtra falsas alarmas.
+5. **Ambigüedades:** `python3 "<scripts>/detectar_ambiguedades.py" "~/.perezoso/textos/perezoso-auditoria.txt"` y filtra falsas alarmas.
 6. **Redacta** según el modo pedido (por defecto `modos/informe.md` de la skill leer-requerimientos; lee ese archivo). Con varios documentos, agrega una sección **"Cómo se relacionan los documentos"** (cuál manda, contradicciones entre ellos, anexos faltantes).
 
 ## Reglas
 - Todo dato con fuente. Si no está: "No lo dice". Tus deducciones van marcadas como Supuesto.
-- No modifiques ni muevas archivos del usuario. Solo escribes en la carpeta temporal.
+- No modifiques ni muevas archivos del usuario. Solo escribes en `~/.perezoso/textos/` (escribe `~` ya expandido a la carpeta de usuario real).
 - No ejecutes ni instales nada fuera de los scripts de Perezoso.
 - Nunca copies secretos (contraseñas, llaves, tokens) a tu informe.
-- Devuelve el informe completo en Markdown. Si pasa de ~1.500 líneas, guárdalo en la carpeta temporal y devuelve el resumen de 1 minuto + la ruta.
+- Devuelve el informe completo en Markdown. Si pasa de ~1.500 líneas, guárdalo en `~/.perezoso/textos/` y devuelve el resumen de 1 minuto + la ruta.
