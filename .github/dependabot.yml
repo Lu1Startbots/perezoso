@@ -1,0 +1,8 @@
+# Los scripts no tienen dependencias (solo Python estándar).
+# Dependabot mantiene al día las acciones de GitHub.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

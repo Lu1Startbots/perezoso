@@ -46,11 +46,13 @@ claude plugin validate . --strict
 2. Un cambio por pull request, con una explicación corta de qué cambia y cómo lo probaste.
 3. Si agregas un comando o un modo, actualiza el `README.md`, `skills/ayuda/SKILL.md` y el `CHANGELOG.md`.
 
+La rama `main` está protegida: nadie puede borrarla ni reescribir su historia, y los cambios entran por pull request. Tu pull request tiene que pasar la revisión automática **Validar**, que compila los scripts en Linux, Mac y Windows (desde Python 3.8), los prueba con el documento de ejemplo y valida el plugin. Después lo aprueba un mantenedor. Al participar aceptas el [código de conducta](CODE_OF_CONDUCT.md). Los problemas de seguridad se reportan en privado: lee [SECURITY.md](SECURITY.md).
+
 ## Publicar una versión (mantenedores)
 
 1. Sube `version` en `.claude-plugin/plugin.json` y anota los cambios en `CHANGELOG.md`.
 2. Crea un release `vX.Y.Z` en GitHub. La acción `Empaquetar skill` adjunta sola `perezoso-skill.zip` para quienes usan claude.ai en el navegador.
-3. Quienes ya lo tienen instalado lo actualizan desde el menú `/plugin`.
+3. Quienes ya lo tienen instalado lo actualizan con `claude plugin marketplace update perezoso` y `claude plugin update perezoso@perezoso`, o desde el menú `/plugin`.
 
 ## ¿Dudas o ideas?
 

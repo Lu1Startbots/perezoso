@@ -1,10 +1,14 @@
 # Perezoso 🦥 — Claude lee por ti
 
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-0a5c56)](LICENSE) [![Última versión](https://img.shields.io/github/v/release/Lu1Startbots/perezoso?label=versi%C3%B3n&color=ffcd3c)](https://github.com/Lu1Startbots/perezoso/releases/latest) [![Validar](https://github.com/Lu1Startbots/perezoso/actions/workflows/validar.yml/badge.svg)](https://github.com/Lu1Startbots/perezoso/actions/workflows/validar.yml)
+
 > **¿Te da pereza leer?** Conecta este plugin y Claude te lee tus documentos de requerimientos (o tu proyecto entero) y te los explica. Tú no lees ni una línea.
 
 Un regalo de **Starbots** para la comunidad. Gratis, de código abierto (MIT) y **con tu misma suscripción de Claude**: sin API keys, sin cuentas nuevas, sin pagar nada extra.
 
 🌐 Página del proyecto (español e inglés): https://lu1startbots.github.io/perezoso/ · 🇺🇸 [Read in English](README.en.md)
+
+[![La página de Perezoso: ¿Te da pereza leer?](docs/img/pagina-es.png)](https://lu1startbots.github.io/perezoso/)
 
 ---
 
@@ -87,22 +91,25 @@ O desde la terminal:
 claude plugin marketplace add Lu1Startbots/perezoso
 claude plugin install perezoso@perezoso
 ```
-En la app de escritorio también puedes usar el botón **+** junto al cuadro de texto → **Plugins** → agregar el marketplace `Lu1Startbots/perezoso`.
+En la pestaña Code de la app de escritorio escribes las mismas 2 líneas en el cuadro de texto.
 
 ### Cowork y chat de la app de Claude
-**Personalizar → Plugins → Agregar → Agregar marketplace** → escribe `Lu1Startbots/perezoso` → instala **perezoso**.
+**Personalizar → Plugins → Agregar → Agregar marketplace** → escribe `Lu1Startbots/perezoso` → elige **perezoso** en la lista y agrégalo.
 
 ### claude.ai en el navegador (solo la skill)
 1. Descarga `perezoso-skill.zip` de [la última versión](https://github.com/Lu1Startbots/perezoso/releases/latest).
-2. **Personalizar → Skills → Agregar → Subir skill** y elige el zip.
-3. Activa "ejecución de código y creación de archivos" en la configuración.
+2. **Personalizar → Skills → + → Crear skill → Subir una skill** y elige el zip.
+3. En **Configuración → Capacidades**, activa «Ejecución de código y creación de archivos» (o «Crear y editar archivos»).
 4. Adjunta tu documento y escribe "léemelo".
 
 > En claude.ai web Perezoso no puede ver las carpetas de tu compu: ahí adjuntas el archivo. Los comandos `/perezoso:…` son del plugin (Claude Code y Cowork); en claude.ai pides lo mismo con palabras.
 
 ### Requisitos
 - Una suscripción de Claude con Claude Code o Cowork (o claude.ai con skills).
-- **Python 3.8+** para los scripts (en Mac y Linux ya viene; en Windows: `winget install Python.Python.3.12`). Solo usa la librería estándar.
+- **Python 3.8+** para los scripts. Solo usa la librería estándar.
+  - Linux: ya viene.
+  - Mac: escribe `python3` en la Terminal y acepta instalar las herramientas que te ofrece (o `brew install python`).
+  - Windows: `winget install Python.Python.3.12`.
 - Opcional: `pypdf` mejora la lectura de PDF (`pip install pypdf`); sin él Claude lee el PDF directamente. LibreOffice convierte .doc/.xls/.ppt viejos.
 
 ---
@@ -145,7 +152,7 @@ En la carpeta [`ejemplos/`](ejemplos/) hay un documento de requerimientos fictic
 
 **La voz suena robótica o en inglés.** Usa `/perezoso:voz` y elige Edge, Piper o tu servidor. Para mejorar la voz del sistema, instala una en español: Windows → Configuración → Hora e idioma → Voz → Agregar voces. Mac → Ajustes → Accesibilidad → Contenido leído.
 
-**¿Cómo lo actualizo?** En la terminal: `claude plugin marketplace update perezoso` y luego `claude plugin update perezoso@perezoso`. También desde el menú `/plugin` → Marketplaces → perezoso. Después abre una sesión nueva de Claude Code.
+**¿Cómo lo actualizo?** En la terminal: `claude plugin marketplace update perezoso` y luego `claude plugin update perezoso@perezoso`. También desde el menú `/plugin` → Marketplaces → perezoso. Después abre una sesión nueva de Claude Code (o escribe `/reload-plugins`).
 
 **¿Me va a pedir permiso a cada rato?** No. Mientras usas un comando de Perezoso, Claude usa sin preguntarte solo lo del propio plugin: sus instrucciones, sus 4 scripts de lectura (buscar, extraer, revisar y comparar) y su carpeta `~/.perezoso/textos/`. Crear el audio, instalar una voz o abrir directamente un PDF escaneado fuera de tu carpeta sí te pide permiso.
 
@@ -168,12 +175,14 @@ perezoso/
 │   └── leer/ resumen/ proyecto/ preguntas/ …   # los comandos /perezoso:…
 ├── agents/auditor-requerimientos.md
 ├── ejemplos/                  # documento demo v1 y v2
-├── docs/                      # la página del proyecto (GitHub Pages)
-└── .github/                   # plantillas de issues y PR, y la acción que arma el zip
+├── docs/                      # la página del proyecto (GitHub Pages) y sus capturas
+└── .github/                   # plantillas, revisión automática (Validar) y la acción que arma el zip
 ```
 
 ## Contribuir
 Issues y pull requests bienvenidos: más formatos, más modos, mejores palabras para el detector de ambigüedades, traducciones. Todo está en [CONTRIBUTING.md](CONTRIBUTING.md). Para probar tus cambios: `claude --plugin-dir .`
+
+La rama `main` está protegida: los cambios entran por pull request, pasan la revisión automática **Validar** y los aprueba un mantenedor. Lee el [código de conducta](CODE_OF_CONDUCT.md). ¿Encontraste un problema de seguridad? No abras un issue: sigue [SECURITY.md](SECURITY.md).
 
 ## Licencia
 [MIT](LICENSE) — úsalo, cámbialo y compártelo.

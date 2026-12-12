@@ -1,0 +1,105 @@
+name: Validar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PYTHONUTF8: "1"
+  S: skills/leer-requerimientos/scripts
+
+jobs:
+  scripts:
+    name: Scripts (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, python: "3.8" }
+          - { os: ubuntu-latest, python: "3.x" }
+          - { os: windows-latest, python: "3.x" }
+          - { os: macos-latest, python: "3.x" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Compilan sin errores
+        run: python -m compileall -q "$S"
+
+      - name: Extrae el documento de ejemplo
+        run: |
+          python "$S/extraer_texto.py" ejemplos/*v2.docx --salida "$RUNNER_TEMP/v2.txt"
+          grep -q "RF-04" "$RUNNER_TEMP/v2.txt"
+
+      - name: Encuentra el ejemplo desde una carpeta vacía (como quien lo acaba de instalar)
+        run: |
+          mkdir -p "$RUNNER_TEMP/vacia" && cd "$RUNNER_TEMP/vacia"
+          python "$GITHUB_WORKSPACE/$S/buscar_documento.py" soda | tee "$RUNNER_TEMP/buscar.txt"
+          grep -q "^MEJOR=.*v2\.docx" "$RUNNER_TEMP/buscar.txt"
+
+      - name: Detecta ambigüedades
+        run: python "$S/detectar_ambiguedades.py" "$RUNNER_TEMP/v2.txt" | grep -qi "etc"
+
+      - name: Compara versiones
+        run: python "$S/comparar_versiones.py" ejemplos/*v1.docx ejemplos/*v2.docx > /dev/null
+
+      - name: Catálogo de voces
+        run: python "$S/hablar.py" --catalogo > /dev/null
+
+  manifiestos:
+    name: Manifiestos y skills
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.x"
+
+      - name: JSON válido y misma versión
+        run: |
+          python - <<'EOF'
+          import json
+          plugin = json.load(open(".claude-plugin/plugin.json", encoding="utf-8"))
+          market = json.load(open(".claude-plugin/marketplace.json", encoding="utf-8"))
+          assert plugin["name"] == "perezoso", plugin["name"]
+          assert any(p["name"] == "perezoso" for p in market["plugins"]), "falta perezoso en marketplace.json"
+          print("plugin", plugin["name"], plugin["version"])
+          EOF
+
+      - name: Cada skill tiene nombre y descripción; la del zip solo usa campos que acepta claude.ai
+        run: |
+          python - <<'EOF'
+          import pathlib, re, sys
+          ok = True
+          CLAUDE_AI = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+          for f in sorted(pathlib.Path("skills").glob("*/SKILL.md")):
+              cabeza = f.read_text(encoding="utf-8").split("---")[1]
+              campos = set(re.findall(r"^([\w-]+):", cabeza, re.M))
+              if not {"name", "description"} <= campos:
+                  print("❌", f, "sin name o description"); ok = False
+              if f.parent.name == "leer-requerimientos" and not campos <= CLAUDE_AI:
+                  print("❌", f, "campos que claude.ai rechaza:", campos - CLAUDE_AI); ok = False
+          print("skills revisadas")
+          sys.exit(0 if ok else 1)
+          EOF
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: claude plugin validate --strict
+        run: |
+          npm install -g @anthropic-ai/claude-code > /dev/null
+          claude plugin validate . --strict

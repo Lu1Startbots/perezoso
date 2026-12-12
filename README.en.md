@@ -1,10 +1,14 @@
 # Perezoso 🦥 — Claude reads for you
 
+[![MIT License](https://img.shields.io/badge/license-MIT-0a5c56)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/Lu1Startbots/perezoso?color=ffcd3c)](https://github.com/Lu1Startbots/perezoso/releases/latest) [![Validar](https://github.com/Lu1Startbots/perezoso/actions/workflows/validar.yml/badge.svg)](https://github.com/Lu1Startbots/perezoso/actions/workflows/validar.yml)
+
 > **Too lazy to read?** Plug this in and Claude reads your requirements documents (or your whole project) and explains them to you. You don't read a single line.
 
 *Perezoso* is Spanish for "sloth". A free, open-source (MIT) gift from **Starbots** to the community. It runs on **the Claude subscription you already have**: no API keys, no new accounts.
 
 🌐 Project page (Spanish and English): https://lu1startbots.github.io/perezoso/ · 🇪🇸 [Leer en español](README.md)
+
+[![The Perezoso page: Too lazy to read?](docs/img/pagina-en.png)](https://lu1startbots.github.io/perezoso/?lang=en)
 
 ## What it does
 
@@ -45,11 +49,11 @@ claude plugin marketplace add Lu1Startbots/perezoso
 claude plugin install perezoso@perezoso
 ```
 
-**Cowork and the app chat:** Customize → Plugins → Add → Add marketplace → `Lu1Startbots/perezoso` → install **perezoso**.
+**Cowork and the app chat:** Customize → Plugins → Add → Add marketplace → `Lu1Startbots/perezoso` → pick **perezoso** from the list and add it.
 
-**claude.ai in the browser (skill only):** download `perezoso-skill.zip` from the [latest release](https://github.com/Lu1Startbots/perezoso/releases/latest) → Customize → Skills → Upload skill → turn on code execution → attach your document and ask.
+**claude.ai in the browser (skill only):** download `perezoso-skill.zip` from the [latest release](https://github.com/Lu1Startbots/perezoso/releases/latest) → Customize → Skills → + → Create skill → Upload a skill → in Settings → Capabilities turn on "Code execution and file creation" (or "Create and edit files") → attach your document and ask.
 
-**Requirements:** Python 3.8+ (standard library only). Optional: `pip install pypdf` for better PDFs, LibreOffice for old .doc/.xls/.ppt files.
+**Requirements:** Python 3.8+ (standard library only). Linux already has it; on a Mac, type `python3` in Terminal and accept the developer tools install (or `brew install python`); on Windows, `winget install Python.Python.3.12`. Optional: `pip install pypdf` for better PDFs, LibreOffice for old .doc/.xls/.ppt files.
 
 Try it with the bundled sample: `/perezoso:leer soda`.
 
@@ -63,13 +67,15 @@ Try it with the bundled sample: `/perezoso:leer soda`.
 
 ## Updating
 
-`claude plugin marketplace update perezoso`, then `claude plugin update perezoso@perezoso` (or use the `/plugin` menu), and open a new Claude Code session.
+`claude plugin marketplace update perezoso`, then `claude plugin update perezoso@perezoso` (or use the `/plugin` menu), and open a new Claude Code session (or run `/reload-plugins`).
 
 While a Perezoso command runs, Claude can use only the plugin's own things without asking: its instructions, its 4 reading scripts (find, extract, review, compare) and its `~/.perezoso/textos/` folder. Making audio, installing a voice or opening a scanned PDF outside your folder still asks for permission.
 
 ## Contributing
 
 Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). To try your changes locally: `claude --plugin-dir .`
+
+`main` is protected: changes come in through pull requests, must pass the automatic **Validar** check and are approved by a maintainer. Please read the [code of conduct](CODE_OF_CONDUCT.md). Found a security issue? Don't open an issue: see [SECURITY.md](SECURITY.md).
 
 ## License
 
